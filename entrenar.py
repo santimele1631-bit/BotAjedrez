@@ -25,6 +25,7 @@ import ajedrez as A
 
 DATOS = os.path.join(A.AQUI, "datos")
 ATAQUES = os.path.join(A.AQUI, "datos_ataque")
+PARAR = os.path.join(A.AQUI, "PARAR")       # si aparece este archivo, todo guarda lo que lleva y se detiene
 HILOS = max(1, (os.cpu_count() or 2) - 1)
 VACIO = 768      # relleno para posiciones con menos de 32 piezas
 CAPAS = "w1", "b1", "w2", "b2"
@@ -83,6 +84,10 @@ def partida(E, G, nodos_e, nodos_g, piezas, info):
             A.mover(G, m)
 
 
+def parar():
+    return os.path.exists(PARAR)
+
+
 def en_hilos(f):
     """Ejecuta f(i) en varios hilos; numba suelta el GIL, así que van de verdad en paralelo."""
     hs = [threading.Thread(target=f, args=(i,)) for i in range(HILOS)]
@@ -100,7 +105,7 @@ def jugar(minutos, nodos=1200, red=None):
         E = A.crear(red, 15)
         rng = np.random.default_rng()
         P, I = np.empty((400, 32), np.int16), np.empty((400, 2), np.int16)
-        while time.time() < fin:
+        while time.time() < fin and not parar():
             A.poner_fen(E, A.INICIAL)
             if not apertura(E, int(rng.integers(2**31)), int(rng.integers(7, 11))):
                 continue
@@ -110,6 +115,8 @@ def jugar(minutos, nodos=1200, red=None):
             todo.append((P[:n].copy(), I[:n].copy(), np.full(n, r, np.float32)))
 
     en_hilos(hilo)
+    if not todo:
+        return
     P, I, R = (np.concatenate(x) for x in zip(*todo))
     ruta = os.path.join(DATOS, f"partidas-{int(time.time())}.npz")
     np.savez_compressed(ruta, piezas=P, info=I, resultado=R, partidas=len(todo))
@@ -292,6 +299,8 @@ def entrenar(salida, neuronas=64, epocas=20, lote=4096, ritmo=0.003, espejo=0.5,
         if ev < mejor:
             mejor = ev
             np.savez(salida, **dict(zip(CAPAS, W)))
+        if parar():
+            break
     print(f"guardada {salida} (validación {mejor:.5f}); su nota final: python entrenar.py examen {salida}")
 
 
@@ -323,7 +332,7 @@ def duelo(a, b=None, partidas=150, nodos=5000):
         Ea, Eb = A.crear(ra, 16), A.crear(rb, 16)
         rng = np.random.default_rng()
         P, I = np.empty((0, 32), np.int16), np.empty((0, 2), np.int16)
-        while 2 * len(pares) < partidas:
+        while 2 * len(pares) < partidas and not parar():
             sem, largo, r = int(rng.integers(2**31)), int(rng.integers(6, 9)), []
             for (E, ne), (G, ng) in (((Ea, na), (Eb, nb)), ((Eb, nb), (Ea, na))):   # misma apertura, dos colores
                 ok = True
@@ -448,7 +457,7 @@ def duelo_reloj(a, b=None, partidas=1000, segundos=0.03):
                     x.append(m)
             return w if a_blancas else 1 - w
 
-        while 2 * len(pares) < partidas:
+        while 2 * len(pares) < partidas and not parar():
             sem, largo = int(rng.integers(2**31)), int(rng.integers(6, 9))
             r = [una(sem, largo, c) for c in (True, False)]     # misma apertura, dos colores
             if None not in r:

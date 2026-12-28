@@ -131,7 +131,7 @@ def puntuar(lista, nodos, fin=None, procesos=4):
     def hilo():
         sf = chess.engine.SimpleEngine.popen_uci(os.environ["STOCKFISH"])
         sf.configure({"Threads": 1, "Hash": 16, "UCI_LimitStrength": False, "Skill Level": 20})
-        while not fin or time.time() < fin:
+        while (not fin or time.time() < fin) and not T.parar():
             with cerrojo:
                 i = next(turno, None)
             if i is None:
@@ -291,6 +291,8 @@ def notas(minutos, nodos=10000):
     rng.shuffle(lista)
     print(f"{len(lista)} posiciones de ataque para puntuar", flush=True)
     f, paro = puntuar(lista, nodos, time.time() + minutos * 60)
+    if not len(f):
+        return
     P, turno, nuestra, origen = columnas(lista, f)
     nota = convertir(f[:, 1], k)
     v = ventaja_atacante(P, turno, nota)
