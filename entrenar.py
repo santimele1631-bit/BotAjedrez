@@ -24,6 +24,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["duelo"] and sys.argv[2:]:
 import ajedrez as A
 
 DATOS = os.path.join(A.AQUI, "datos")
+ATAQUES = os.path.join(A.AQUI, "datos_ataque")
 HILOS = max(1, (os.cpu_count() or 2) - 1)
 VACIO = 768      # relleno para posiciones con menos de 32 piezas
 CAPAS = "w1", "b1", "w2", "b2"
@@ -182,8 +183,11 @@ def sig(x):
     return 1 / (1 + np.exp(-x))
 
 
-def cargar_datos(peso_busqueda=0.9):
-    """Posiciones, turno, objetivo y reparto: cuántas para entrenar, cuáles para validar y cuáles para el examen."""
+def cargar_datos(peso_busqueda=0.9, parte_ataque=0.2):
+    """Posiciones, turno, objetivo y reparto: cuáles para entrenar, para validar, para el examen y para el de ataques.
+
+    Las de datos_ataque/ llevan la nota de Stockfish, que sustituye a la nuestra si la posición sale también en las partidas.
+    """
     ds = [np.load(f) for f in sorted(glob.glob(os.path.join(DATOS, "*.npz")))]
     P, I, R = (np.concatenate([d[k] for d in ds]) for k in ("piezas", "info", "resultado"))
     turno = I[:, 0]
@@ -196,13 +200,38 @@ def cargar_datos(peso_busqueda=0.9):
     inicio = np.flatnonzero(np.diff(cuantas) > 0) + 1
     n, fin_val = (int(inicio[np.searchsorted(inicio, len(P) * x)]) for x in (0.90, 0.95))
     azar = np.random.default_rng(7).integers(-2**62, 2**62, VACIO + 1)
-    clave = turno * azar[0] * 3         # una huella de 64 bits por posición: ocupa poca memoria
-    for k in range(32):
-        clave = clave + azar[P[:, k]]
+
+    def huella(P, turno):               # 64 bits por posición: ocupa poca memoria
+        clave = turno * azar[0] * 3
+        for k in range(32):
+            clave = clave + azar[P[:, k]]
+        return clave
+
+    clave = huella(P, turno)
+    tren, exa_at = np.arange(n), np.zeros(0, np.int64)
+    ds = [np.load(f) for f in sorted(glob.glob(os.path.join(ATAQUES, "ataques-*.npz")))]
+    if ds:
+        Pa, Ia, orig = (np.concatenate([d[k] for d in ds]) for k in ("piezas", "info", "origen"))
+        orig = orig.astype(np.int64)
+        ca = huella(Pa, Ia[:, 0])
+        _, unica = np.unique(ca, return_index=True)
+        Pa, Ia, orig, ca = (x[unica] for x in (Pa, Ia, orig, ca))
     nuevas = ~np.isin(clave, clave[:n])         # sin posiciones repetidas del entrenamiento
     val = np.flatnonzero(nuevas[n:fin_val]) + n
     exa = np.flatnonzero(nuevas[fin_val:] & ~np.isin(clave[fin_val:], clave[n:fin_val])) + fin_val
-    return P, turno, meta, n, val, exa
+    if ds:
+        con_nota = np.isin(clave, ca)
+        tren, val, exa = (x[~con_nota[x]] for x in (tren, val, exa))
+        # Reparto por tramos de partidas seguidas, no por posiciones sueltas; las derrotas, siempre a entrenar
+        tramo = np.where(orig < 0, 2, (orig // 500 * 2654435761 % 2**32) % 20)
+        i = np.arange(len(orig)) + len(P)
+        t = i[tramo > 1]
+        veces = int(np.clip(round(parte_ataque / (1 - parte_ataque) * len(tren) / len(t)), 1, 4))
+        tren, val, exa_at = np.concatenate([tren, np.tile(t, veces)]), np.concatenate([val, i[tramo == 0]]), i[tramo == 1]
+        print(f"{len(t)} ataques con nota de Stockfish para entrenar (cada uno {veces} veces por época)")
+        P, turno = np.concatenate([P, Pa]), np.concatenate([turno, Ia[:, 0]])
+        meta = np.concatenate([meta, sig(Ia[:, 1] / A.ESCALA).astype(np.float32)])
+    return P, turno, meta, tren, val, exa, exa_at
 
 
 def error(W, X, base, meta):
@@ -210,16 +239,20 @@ def error(W, X, base, meta):
 
 
 def examen(*redes):
-    P, turno, meta, _, _, exa = cargar_datos()
-    X, base = entradas(P[exa], turno[exa], np.zeros(len(exa), bool))
-    print(f"examen con {len(exa)} posiciones no vistas: tablas {np.mean((sig(base) - meta[exa]) ** 2):.5f}")
-    for r in redes:
-        with np.load(r) as d:
-            print(f"{r} ({len(d['b1'])} neuronas): {error([d[k] for k in CAPAS], X, base, meta[exa]):.5f}")
+    P, turno, meta, _, _, *examenes = cargar_datos()
+    for nombre, exa in zip(("partidas", "ataques con nota de Stockfish"), examenes):
+        if not len(exa):
+            continue
+        X, base = entradas(P[exa], turno[exa], np.zeros(len(exa), bool))
+        print(f"examen de {nombre}, {len(exa)} posiciones no vistas: tablas {np.mean((sig(base) - meta[exa]) ** 2):.5f}")
+        for r in redes:
+            with np.load(r) as d:
+                print(f"  {r} ({len(d['b1'])} neuronas): {error([d[k] for k in CAPAS], X, base, meta[exa]):.5f}", flush=True)
 
 
 def entrenar(salida, neuronas=64, epocas=20, lote=4096, ritmo=0.003, espejo=0.5, decae=0.1):
-    P, turno, meta, n, val, exa = cargar_datos()
+    P, turno, meta, tren, val, exa, _ = cargar_datos()
+    n = len(tren)
     rng = np.random.default_rng(0)
     W = [rng.normal(0, 0.05, (768, neuronas)), np.full(neuronas, 0.2), rng.normal(0, 0.05, (2, neuronas)), np.zeros(1)]
     W = [w.astype(np.float32) for w in W]
@@ -231,7 +264,7 @@ def entrenar(salida, neuronas=64, epocas=20, lote=4096, ritmo=0.003, espejo=0.5,
     trozos, paso, total = 2, 0, epocas * (n // lote)
     mejor = 9.0
     for ep in range(epocas):
-        orden = rng.permutation(n)
+        orden = tren[rng.permutation(n)]
         suma = 0.0
         for k in range(n // lote):
             q = orden[k * lote:(k + 1) * lote]
