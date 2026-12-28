@@ -1,12 +1,16 @@
 """Aprende jugando contra sí mismo.
 
   python entrenar.py jugar 10          genera partidas durante 10 minutos (en datos/)
-  python entrenar.py red nueva.npz     entrena una red con todas las partidas de datos/
+  python entrenar.py red nueva.npz     entrena una red de 64 neuronas con todas las partidas de datos/
+  python entrenar.py red nueva.npz 32  lo mismo con 32 neuronas
+  python entrenar.py examen a.npz b.npz    error de cada red en las partidas apartadas para el examen
   python entrenar.py duelo nueva.npz   enfrenta esa red al motor sin red (o a otra: duelo a.npz b.npz)
   python entrenar.py duelo nueva.npz - 1000    lo mismo con 1000 partidas
   python entrenar.py reloj nueva.npz red.npz 1000   duelo con el mismo tiempo real por jugada
+                                       (el único que admite redes de distinto tamaño)
 """
 import glob
+import multiprocessing
 import os
 import sys
 import threading
@@ -15,11 +19,14 @@ import time
 import numpy as np
 from numba import njit
 
+if __name__ == "__main__" and sys.argv[1:2] == ["duelo"] and sys.argv[2:]:
+    os.environ["AJEDREZ_RED"] = sys.argv[2]     # ajedrez.py toma el tamaño de esta red al importarse
 import ajedrez as A
 
 DATOS = os.path.join(A.AQUI, "datos")
 HILOS = max(1, (os.cpu_count() or 2) - 1)
 VACIO = 768      # relleno para posiciones con menos de 32 piezas
+CAPAS = "w1", "b1", "w2", "b2"
 
 
 # ---------------------------------------------------------------- partidas
@@ -112,7 +119,7 @@ def jugar(minutos, nodos=1200, red=None):
 @njit(cache=True, nogil=True, fastmath=True)
 def _lote(w1, b1, w2, b2, X, base, meta, g1, gb1, g2, gb2):
     """Error de un lote y gradientes. Capa oculta: recorte a [0,1] y cuadrado."""
-    H = A.H
+    H = len(b1)
     h = np.empty((2, H), np.float32)
     perdida = 0.0
     for j in range(len(X)):
@@ -171,12 +178,16 @@ def entradas(P, turno, espejo):
     return np.stack([np.where(t, P, negras), np.where(t, negras, P)], 1), base.astype(np.float32)
 
 
-def entrenar(salida, epocas=8, lote=4096, peso_busqueda=0.9, ritmo=0.001, espejo=0.5):
+def sig(x):
+    return 1 / (1 + np.exp(-x))
+
+
+def cargar_datos(peso_busqueda=0.9):
+    """Posiciones, turno, objetivo y reparto: cuántas para entrenar, cuáles para validar y cuáles para el examen."""
     ds = [np.load(f) for f in sorted(glob.glob(os.path.join(DATOS, "*.npz")))]
     P, I, R = (np.concatenate([d[k] for d in ds]) for k in ("piezas", "info", "resultado"))
     turno = I[:, 0]
     # Objetivo: mezcla de lo que vio la búsqueda y de cómo acabó la partida
-    sig = lambda x: 1 / (1 + np.exp(-x))
     meta = (peso_busqueda * sig(I[:, 1] / A.ESCALA)
             + (1 - peso_busqueda) * np.where(turno == 0, R, 1 - R)).astype(np.float32)
     # Partidas enteras apartadas: 5% para elegir la mejor época y 5% para el examen final.
@@ -191,8 +202,26 @@ def entrenar(salida, epocas=8, lote=4096, peso_busqueda=0.9, ritmo=0.001, espejo
     nuevas = ~np.isin(clave, clave[:n])         # sin posiciones repetidas del entrenamiento
     val = np.flatnonzero(nuevas[n:fin_val]) + n
     exa = np.flatnonzero(nuevas[fin_val:] & ~np.isin(clave[fin_val:], clave[n:fin_val])) + fin_val
+    return P, turno, meta, n, val, exa
+
+
+def error(W, X, base, meta):
+    return _lote(*W, X, base, meta, *[np.zeros_like(w) for w in W])
+
+
+def examen(*redes):
+    P, turno, meta, _, _, exa = cargar_datos()
+    X, base = entradas(P[exa], turno[exa], np.zeros(len(exa), bool))
+    print(f"examen con {len(exa)} posiciones no vistas: tablas {np.mean((sig(base) - meta[exa]) ** 2):.5f}")
+    for r in redes:
+        with np.load(r) as d:
+            print(f"{r} ({len(d['b1'])} neuronas): {error([d[k] for k in CAPAS], X, base, meta[exa]):.5f}")
+
+
+def entrenar(salida, neuronas=64, epocas=20, lote=4096, ritmo=0.003, espejo=0.5, decae=0.1):
+    P, turno, meta, n, val, exa = cargar_datos()
     rng = np.random.default_rng(0)
-    W = [rng.normal(0, 0.05, (768, A.H)), np.full(A.H, 0.2), rng.normal(0, 0.05, (2, A.H)), np.zeros(1)]
+    W = [rng.normal(0, 0.05, (768, neuronas)), np.full(neuronas, 0.2), rng.normal(0, 0.05, (2, neuronas)), np.zeros(1)]
     W = [w.astype(np.float32) for w in W]
     m1, m2 = [np.zeros_like(w) for w in W], [np.zeros_like(w) for w in W]
     Xv, bv = entradas(P[val], turno[val], np.zeros(len(val), bool))
@@ -224,16 +253,13 @@ def entrenar(salida, epocas=8, lote=4096, peso_busqueda=0.9, ritmo=0.001, espejo
                 d = sum(x[j] for x in g) / trozos
                 m1[j] += 0.1 * (d - m1[j])
                 m2[j] += 0.001 * (d * d - m2[j])
-                w -= lr * (m1[j] / (1 - 0.9 ** paso) / (np.sqrt(m2[j] / (1 - 0.999 ** paso)) + 1e-8) + 0.01 * w)
-        ev = _lote(*W, Xv, bv, meta[val], *nada())
+                w -= lr * (m1[j] / (1 - 0.9 ** paso) / (np.sqrt(m2[j] / (1 - 0.999 ** paso)) + 1e-8) + decae * w)
+        ev = error(W, Xv, bv, meta[val])
         print(f"época {ep + 1:2d}  entrenamiento {suma / (n // lote):.5f}  validación {ev:.5f}", flush=True)
         if ev < mejor:
             mejor = ev
-            np.savez(salida, w1=W[0], b1=W[1], w2=W[2], b2=W[3])
-    W = [np.load(salida)[k] for k in ("w1", "b1", "w2", "b2")]
-    X, base = entradas(P[exa], turno[exa], np.zeros(len(exa), bool))
-    print(f"guardada {salida}. Examen con partidas no vistas: tablas {np.mean((sig(base) - meta[exa]) ** 2):.5f}, "
-          f"red {_lote(*W, X, base, meta[exa], *nada()):.5f}")
+            np.savez(salida, **dict(zip(CAPAS, W)))
+    print(f"guardada {salida} (validación {mejor:.5f}); su nota final: python entrenar.py examen {salida}")
 
 
 # ---------------------------------------------------------------- duelo
@@ -297,55 +323,96 @@ def resumen(pares):
     return p, max(sueltas, por_pareja)
 
 
-def duelo_reloj(a, b=None, partidas=1000, segundos=0.03):
-    """Como duelo(), pero con el mismo tiempo real por jugada para los dos."""
-    ra, rb = np.load(a), np.load(b) if b else None
-    pares, prof = [], ([], [])
+def _motor(ruta, tubos, segundos):
+    """Proceso de un solo motor. Por cada tubo (una partida) recibe jugadas, las hace y contesta con la suya."""
+    red = dict(np.load(ruta)) if ruta else None
 
-    def hilo(i):
-        motores = A.crear(ra, 16), A.crear(rb, 16)
-        rng = np.random.default_rng()
+    def atender(tubo):
+        E = A.crear(red, 16)
         turno = [0]
-
-        def piensa(E):
+        A.pensar(E, 2000, 5)            # que cargar el código no cuente en el reloj
+        tubo.send("listo")
+        while True:
+            for m in tubo.recv():
+                if m is None:           # partida nueva
+                    A.poner_fen(E, A.INICIAL)
+                    E.m[A.TTB:] = 0
+                else:
+                    A.mover(E, m)
             turno[0] += 1
-            n = turno[0]
 
-            def parar():
+            def parar(n):       # n va como argumento: así un aviso viejo no corta la jugada siguiente
                 time.sleep(segundos)        # en Windows, Python 3.11+ duerme con precisión de menos de 1 ms
                 while turno[0] == n:        # insiste: el primer aviso se pierde si aún no había empezado
                     E.m[A.LIMITE] = 0
                     time.sleep(0.002)
-            threading.Thread(target=parar, daemon=True).start()
+            t = time.perf_counter()
+            threading.Thread(target=parar, args=(turno[0],), daemon=True).start()
             r = A.pensar(E, 1 << 60, 60)
+            t = time.perf_counter() - t
             turno[0] += 1
-            return r
+            tubo.send((*r, t))
 
-        for E in motores:
-            A.pensar(E, 2000, 5)            # que cargar el código no cuente en el reloj
+    hs = [threading.Thread(target=atender, args=(t,), daemon=True) for t in tubos]
+    [h.start() for h in hs]
+    [h.join() for h in hs]
+
+
+def _arrancar(ruta, segundos):
+    """Lanza el proceso de un motor, con el tamaño de su red, y devuelve sus tubos cuando está listo."""
+    ctx = multiprocessing.get_context("spawn")      # como en Windows; así funciona igual en todas partes
+    aqui, alli = zip(*(ctx.Pipe() for _ in range(HILOS)))
+    antes = os.environ.get("AJEDREZ_RED")
+    os.environ["AJEDREZ_RED"] = ruta or A.RED       # el proceso hijo la lee al importar ajedrez.py
+    try:
+        proceso = ctx.Process(target=_motor, args=(ruta, alli, segundos), daemon=True)
+        proceso.start()
+    finally:
+        os.environ.pop("AJEDREZ_RED")
+        if antes:
+            os.environ["AJEDREZ_RED"] = antes
+    [t.close() for t in alli]       # si el proceso muere, leer su tubo da error en vez de esperar siempre
+    [t.recv() for t in aqui]
+    return proceso, aqui
+
+
+def duelo_reloj(a, b=None, partidas=1000, segundos=0.03):
+    """Como duelo(), pero con el mismo tiempo real por jugada y cada motor en su propio proceso."""
+    # Uno detrás de otro: si son del mismo tamaño, el segundo aprovecha lo que compiló el primero
+    procesos, tubos = zip(*(_arrancar(r, segundos) for r in (a, b)))
+    pares, prof, tiempo = [], ([], []), ([], [])
+
+    def hilo(i):
+        E = A.crear(None, 4)        # árbitro: lleva la partida y decide cuándo acaba
+        M = E.m
+        rng = np.random.default_rng()
 
         def una(sem, largo, a_blancas):
-            for E in motores:
-                A.poner_fen(E, A.INICIAL)
-                E.m[A.TTB:] = 0
-                if not apertura(E, sem, largo):
-                    return None
+            A.poner_fen(E, A.INICIAL)
+            if not apertura(E, sem, largo):
+                return None
+            hechas = [None] + [int(M[A.UNDO + 10 * k]) for k in range(M[A.SP])]
+            faltan = [hechas, hechas[:]]        # lo que cada motor aún no sabe
             racha = 0
             while True:
-                blancas = motores[0].m[A.TURNO] == 0
-                f = A.final(motores[0])
-                if f or motores[0].m[A.SP] > 400:
+                blancas = M[A.TURNO] == 0
+                f = A.final(E)
+                if f or M[A.SP] > 400:
                     w = f[0] if f else 0.5
                     break
                 k = 0 if blancas == a_blancas else 1
-                m, s, d = piensa(motores[k])
+                tubos[k][i].send(faltan[k])
+                faltan[k] = []
+                m, s, d, t = tubos[k][i].recv()
                 prof[k].append(d)
+                tiempo[k].append(t)
                 racha = racha + 1 if abs(s) > 1500 else 0
                 if racha >= 4 or abs(s) > A.MATE - 500:
                     w = 1.0 if (s > 0) == blancas else 0.0
                     break
-                for E in motores:
-                    A.mover(E, m)
+                A.mover(E, m)
+                for x in faltan:
+                    x.append(m)
             return w if a_blancas else 1 - w
 
         while 2 * len(pares) < partidas:
@@ -355,7 +422,10 @@ def duelo_reloj(a, b=None, partidas=1000, segundos=0.03):
                 pares.append(r)
 
     en_hilos(hilo)
-    print(f"{segundos} s por jugada; profundidad media {np.mean(prof[0]):.1f} y {np.mean(prof[1]):.1f}")
+    [p.terminate() for p in procesos]
+    for r, d, t in zip((a, b or "sin red"), prof, tiempo):
+        print(f"{r}: {1000 * np.mean(t):.2f} ms por jugada (el 99% por debajo de {1000 * np.percentile(t, 99):.1f}), "
+              f"profundidad media {np.mean(d):.1f}")
     return resumen(pares)
 
 
@@ -364,7 +434,9 @@ if __name__ == "__main__":
     if orden == "jugar":
         jugar(float(resto[0]) if resto else 10)
     elif orden == "red":
-        entrenar(resto[0] if resto else "nueva.npz")
+        entrenar(resto[0] if resto else "nueva.npz", *map(int, resto[1:2]))
+    elif orden == "examen":
+        examen(*resto)
     elif orden == "reloj":
         duelo_reloj(resto[0], None if resto[1:2] in ([], ["-"]) else resto[1], *map(int, resto[2:3]))
     elif orden == "duelo":

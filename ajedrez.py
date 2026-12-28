@@ -8,16 +8,28 @@ import os
 import threading
 from collections import namedtuple
 
+import numba
 import numpy as np
 from numba import njit, types
 
-H = 32            # neuronas ocultas por bando
 ESCALA = 200.0    # centipeones por unidad de salida de la red
 INF, MATE = 32000, 31000
 MAXPLY = 100
 MAXHIST = 2048
 AQUI = os.path.dirname(os.path.abspath(__file__))
-RED = os.path.join(AQUI, "red.npz")
+RED = os.environ.get("AJEDREZ_RED") or os.path.join(AQUI, "red.npz")
+
+
+def neuronas(ruta):
+    """Neuronas ocultas por bando de una red guardada."""
+    with np.load(ruta) as d:
+        return len(d["b1"])
+
+
+# El tamaño queda fijo al compilar (así es rápido), de modo que cada proceso usa uno solo: el de RED.
+H = neuronas(RED) if os.path.exists(RED) else 32
+# numba no mira H al buscar en su caché: cada tamaño necesita su propia carpeta
+numba.config.CACHE_DIR = os.path.join(os.environ.get("NUMBA_CACHE_DIR") or os.path.join(AQUI, "__pycache__"), f"h{H}")
 INICIAL = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 
 # Índices del vector de estado
@@ -711,6 +723,9 @@ def pensar(E, nodos, prof_max):
 # ---------------------------------------------------------------- capa de Python
 def crear(red=None, bits_tt=20):
     """Crea un motor. red=None: solo tablas; si no, un dict/npz con w1, b1, w2, b2."""
+    if red is not None and len(red["b1"]) != H:
+        raise ValueError(f"La red es de {len(red['b1'])} neuronas y este proceso está preparado para {H}: "
+                         "pon su ruta en la variable de entorno AJEDREZ_RED antes de arrancar")
     E = Motor(np.zeros(TTB + (2 << bits_tt), np.int64), np.zeros(ACC + 2 * H * MAXHIST, np.float32))
     E.m[TT] = (1 << bits_tt) - 1
     if red is not None:
