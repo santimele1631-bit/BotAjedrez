@@ -1,0 +1,9 @@
+[Event "chess.com, contra el ordenador"]
+[Site "chess.com"]
+[Date "2026.12.28"]
+[Round "?"]
+[White "Bot (red v4, 64 neuronas)"]
+[Black "Gotham Chess (2500)"]
+[Result "1/2-1/2"]
+
+1. e4 d5 2. exd5 Nf6 3. d4 Bg4 4. Bb5+ Nbd7 5. Be2 Bxe2 6. Nxe2 Nxd5 7. O-O e6 8. c4 N5f6 9. Nbc3 Be7 10. Qb3 Rb8 11. Bf4 a6 12. Rad1 O-O 13. h3 b5 14. cxb5 axb5 15. Nxb5 Nd5 16. Qc4 c6 17. Na7 Rb4 18. Qc2 Qb6 19. Nxc6 Rxb2 20. Nxe7+ Nxe7 21. Qd3 Nd5 22. Rd2 Ra8 23. Rc1 Nxf4 24. Nxf4 Nf8 25. Ra1 Qb4 26. Rdd1 Raxa2 27. Rxa2 Rxa2 28. Rb1 Qd2 29. Qe3 g6 30. Rc1 h6 31. Nd3 Qxe3 32. fxe3 g5 33. Ne5 Ng6 34. Nxg6 fxg6 35. Rc7 Kf8 36. Kf1 Rd2 37. Rh7 Ra2 38. Rd7 Rc2 39. e4 Rd2 40. d5 exd5 41. exd5 h5 42. d6 g4 43. hxg4 hxg4 44. Rd8+ Kf7 45. d7 g3 46. Ke1 Rd6 47. Ke2 Ke7 48. Rg8 Kxd7 49. Kf3 Ke7 50. Kxg3 Kf7 51. Ra8 Rd7 52. Kf4 Kg7 53. g3 Rb7 54. Ra5 Kh6 55. Ra6 Rb5 56. Kg4 Rb3 57. Ra5 Rc3 58. Ra4 Rc1 59. Kf3 Rc3+ 60. Kg4 Rd3 61. Rc4 Ra3 62. Kf4 Ra1 63. Rc8 Ra4+ 64. Kf3 Ra3+ 65. Kg4 Ra5 66. Rh8+ Kg7 67. Rc8 Kh7 68. Kf4 Ra4+ 69. Kg5 Ra5+ 70. Kf4 Kg7 71. Rc2 Kh8 72. Rc7 Kg8 73. g4 g5+ 74. Ke4 Rb5 75. Re7 Kf8 76. Re5 Rxe5+ 77. Kxe5 Ke7 78. Kf5 Kf7 79. Kxg5 Kg7 80. Kf5 Kf7 81. g5 Kg7 82. Ke6 Kg6 83. Ke5 Kxg5 1/2-1/2
