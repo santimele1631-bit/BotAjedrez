@@ -43,7 +43,7 @@ Partidas contra los bots de chess.com, con hasta 10 segundos por jugada (la segu
 | Master (2500) | [ganada](partida-master-1.pgn), [ganada](partida-master-2.pgn) |
 | Magnus Carlsen, bot (2882) | [ganada](partida-magnus.pgn), [tablas](partida-magnus-2.pgn) |
 | Maximum (3200) | [tablas](partida-maximum.pgn), [ganada](partida-maximum-2.pgn) |
-| GothamChess, bot (2500) | [perdida](partida-gothamchess.pgn) (v2), [perdida](partida-gothamchess-2.pgn) (v3), [tablas](partida-gothamchess-3.pgn) (v4) |
+| GothamChess, bot (2500) | [perdida](partida-gothamchess.pgn) (v2), [perdida](partida-gothamchess-2.pgn) (v3), [tablas](partida-gothamchess-3.pgn) (v4), [ganada](partida-gothamchess-4.pgn) (v4) |
 
 **Puntos débiles:** a veces se cree mejor en finales que son tablas, y las dos derrotas llegaron por descuidar su rey. La v4 se entrenó justo para corregir lo segundo.
 
