@@ -1,0 +1,79 @@
+# BotAjedrez
+
+Un bot de ajedrez en Python con una pequeña red neuronal que aprendió jugando contra sí misma. Funciona en un portátil normal, sin tarjeta gráfica, y también en el navegador del móvil.
+
+<img src="movil/captura.png" alt="La versión para el móvil: tablero, barra de ventaja y botones" width="300">
+
+## Jugar
+
+**En Windows**, con [Python](https://www.python.org/downloads/) instalado (probado con la versión 3.12), descarga el proyecto y abre `jugar.bat`. La primera vez instala lo necesario y prepara el motor, así que tarda unos minutos.
+
+**A mano:**
+
+```
+pip install -r requirements.txt
+python jugar.py
+```
+
+Puedes elegir color, deshacer jugadas y poner cuatro niveles, de 0,2 a 10 segundos por jugada.
+
+**En el móvil:** descarga [`movil/ajedrez-movil.html`](movil/ajedrez-movil.html) y ábrelo en el navegador. Todo va dentro de ese archivo y el bot piensa en el propio teléfono. Lleva la red v3; para ponerle la v4, usa `python movil/crear.py red_v4.npz movil/ajedrez-movil.html`.
+
+## Qué tal juega
+
+Cada red nueva solo sustituye a la anterior si le gana un duelo de unas 1.000 partidas con el mismo tiempo por jugada y todo el margen de error por encima de cero.
+
+| Red | Neuronas por bando | Elo medido contra Stockfish |
+|---|---|---|
+| v1 | 32 | 2446 ± 64 |
+| v2 | 32 | 2512 ± 75 |
+| v3 | 64 | 2542 ± 72 |
+| **v4** (la actual, `red.npz`) | 64 | sin medir; ganó a la v3 por 62,4 % en 1.004 partidas (+88, entre +69 y +108) |
+
+El Elo se midió contra Stockfish con la fuerza limitada. El de la v3 sale de 108 partidas a 0,3 segundos por jugada. Es una estimación y no equivale al Elo de una persona ni al de chess.com. Las ventajas medidas entre redes propias también suelen ser menores contra otros rivales.
+
+Partidas contra los bots de chess.com, con hasta 10 segundos por jugada:
+
+| Rival | Resultado |
+|---|---|
+| Master (2500) | [ganada](partida-master-1.pgn), [ganada](partida-master-2.pgn) |
+| Magnus Carlsen, bot (2882) | [ganada](partida-magnus.pgn), [tablas](partida-magnus-2.pgn) |
+| Maximum (3200) | [tablas](partida-maximum.pgn) |
+| GothamChess, bot (2500) | [perdida](partida-gothamchess.pgn) (v2), [perdida](partida-gothamchess-2.pgn) (v3), [tablas](partida-gothamchess-3.pgn) (v4) |
+
+**Puntos débiles:** a veces se cree mejor en finales que son tablas, y las dos derrotas llegaron por descuidar su rey. La v4 se entrenó justo para corregir lo segundo.
+
+## Cómo funciona
+
+- **Búsqueda.** Mira unas 700.000 posiciones por segundo en un Intel i5-7200U con un solo núcleo. Usa alfa-beta con tabla de transposición, jugada nula y reducciones. Todo va compilado con [Numba](https://numba.pydata.org/).
+- **Valoración.** Parte de unas tablas clásicas (PeSTO) y la red corrige esa nota. La red tiene 768 entradas (cada pieza en cada casilla) y 64 neuronas por bando, y se actualiza pieza a pieza en cada jugada.
+- **Aprendizaje.** El bot jugó 72.864 partidas contra sí mismo, de las que se guardaron unos 6 millones de posiciones. La red aprende a predecir una mezcla de lo que calculó la búsqueda (90 %) y cómo acabó la partida (10 %).
+- **Ataques al rey.** Para la v4 se añadieron unas 137.000 posiciones de ataque con la nota de Stockfish a toda fuerza. Así que la v4 ya no aprende solo de sus propias partidas.
+
+## Entrenar tu propia red
+
+```
+python entrenar.py jugar 10                          # 10 minutos de partidas contra sí mismo
+python entrenar.py red nueva.npz                     # entrena con todo lo que hay en datos/
+python entrenar.py examen red.npz nueva.npz          # error en partidas que no ha visto
+python entrenar.py reloj nueva.npz red.npz 1000      # duelo con el mismo tiempo por jugada
+```
+
+Si gana, copia `nueva.npz` como `red.npz`. Para parar sin perder lo hecho, crea un archivo llamado `PARAR` en la carpeta, y bórralo antes de seguir.
+
+Las posiciones de ataque necesitan [Stockfish](https://stockfishchess.org/download/) y `pip install chess`: pon la ruta del programa en la variable de entorno `STOCKFISH` y usa `python ataques.py notas 40`.
+
+## Archivos
+
+| Archivo | Qué es |
+|---|---|
+| `ajedrez.py` | Reglas, valoración y búsqueda |
+| `jugar.py`, `jugar.bat` | La ventana para jugar |
+| `entrenar.py` | Partidas contra sí mismo, entrenamiento y duelos |
+| `ataques.py` | Posiciones de ataque con nota de Stockfish |
+| `prueba_ajedrez.py` | Pruebas del motor (`pip install chess`) |
+| `movil/` | La versión para el navegador |
+| `red*.npz` | Las redes, de la v1 a la v4 |
+| `datos/`, `datos_ataque/` | Con lo que se entrenó |
+
+Hecho con ayuda de [Claude Code](https://claude.com/claude-code).
