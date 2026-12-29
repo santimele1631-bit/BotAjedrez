@@ -103,7 +103,7 @@ La partida acaba sola en jaque mate o en tablas. La ventana no guarda las partid
 1. Abre [`ajedrez-movil.html`](movil/ajedrez-movil.html) en GitHub y pulsa el botón de descargar.
 2. Abre el archivo descargado con el navegador, por ejemplo Chrome.
 
-No hay que instalar nada, y una vez descargado funciona sin conexión. Se juega igual que en el ordenador, tocando la pieza y luego la casilla. Además tiene **Copiar partida**, para pegarla en el análisis de chess.com o de Lichess. Lleva la red anterior, la v3, y el teléfono calcula menos posiciones por segundo, así que juega algo peor que en el ordenador.
+No hay que instalar nada, y una vez descargado funciona sin conexión. Se juega igual que en el ordenador, tocando la pieza y luego la casilla. Además tiene **Copiar partida**, para pegarla en el análisis de chess.com o de Lichess. Lleva la misma red que en el ordenador, la v4, pero el navegador calcula menos posiciones por segundo, así que en los niveles con tiempo juega algo peor.
 
 ## Si algo falla
 

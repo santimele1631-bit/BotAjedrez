@@ -1,4 +1,4 @@
-"""Mete una red en la página del móvil:  python movil/crear.py red_v3.npz movil/ajedrez-movil.html"""
+"""Mete una red en la página del móvil:  python movil/crear.py red_v4.npz movil/ajedrez-movil.html"""
 import base64
 import os
 import sys
