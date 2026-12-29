@@ -21,11 +21,11 @@ Necesitas Windows de 64 bits, **Python 3.12 o posterior**, unos 500 MB libres e 
 
 ### La primera vez tarda
 
-Se abre una ventana negra con texto y el tablero no aparece enseguida. No la cierres. En un portátil modesto (Intel i5-7200U) tardó unos cuatro minutos y medio:
+Se abre una ventana negra con texto y el tablero no aparece enseguida. No la cierres. En un portátil modesto (Intel i5-7200U) tardó entre tres y cinco minutos:
 
 | Qué hace | Primera vez | Las siguientes |
 |---|---|---|
-| Descargar e instalar lo necesario | 3 minutos, según tu conexión | nada |
+| Descargar e instalar lo necesario | 2 o 3 minutos, según tu conexión | nada |
 | Compilar el motor (traducirlo a código rápido para tu procesador) | minuto y medio | nada |
 | Abrir la ventana del juego | | unos 5 segundos |
 
@@ -68,7 +68,7 @@ Si dice que falta `tkinter`, en Ubuntu o Debian se instala con `sudo apt install
 
 ### Qué nivel elegir
 
-El nivel es el tiempo que el bot piensa cada jugada. Cuanto más piensa, más jugadas hacia delante calcula. Estas son las que calculó en la primera jugada de una partida:
+El nivel es el tiempo que el bot piensa cada jugada. Cuanto más piensa, más jugadas hacia delante calcula. Estas son, más o menos, las que calculó en la primera jugada de una partida:
 
 | Nivel | Piensa | Calcula |
 |---|---|---|

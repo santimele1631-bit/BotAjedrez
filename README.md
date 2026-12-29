@@ -8,7 +8,7 @@ Un bot de ajedrez en Python con una pequeña red neuronal que aprendió jugando 
 
 **[Guía paso a paso](GUIA.md)**: cómo instalarlo, cómo jugar y qué hacer si algo falla. En resumen:
 
-**En Windows**, con [Python](https://www.python.org/downloads/) 3.12 o posterior instalado, descarga el proyecto y abre `jugar.bat`. La primera vez instala lo necesario y prepara el motor, así que tarda unos cinco minutos.
+**En Windows**, con [Python](https://www.python.org/downloads/) 3.12 o posterior instalado, descarga el proyecto y abre `jugar.bat`. La primera vez instala lo necesario y prepara el motor, así que tarda entre tres y cinco minutos.
 
 **A mano:**
 
