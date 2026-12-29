@@ -1,0 +1,10 @@
+[Event "Partida en casa"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "?"]
+[White "Claude (Opus 5.6, sin motor)"]
+[Black "Bot (red v4, 64 neuronas)"]
+[Result "0-1"]
+[Termination "Las blancas abandonan"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 exd4 7. Re1 f5 8. Nxd4 Qh4 9. Be3 Bd6 10. g3 Qh3 11. Qf3 O-O 12. Bb3+ Kh8 13. Nxf5 Qxf5 14. Qxf5 Rxf5 15. Nd2 Nxd2 16. Bxd2 Nd4 17. Re8+ Rf8 18. Rxf8+ Bxf8 19. Bd5 Nxc2 20. Rc1 c6 21. Rxc2 cxd5 22. Rc7 Bd6 23. Rc3 b5 24. Re3 Bb7 25. Bc3 Kg8 26. Bd4 Rc8 27. Rc3 Rc4 28. Rd3 a5 29. b3 Rc2 30. Rd2 Rxd2 0-1
