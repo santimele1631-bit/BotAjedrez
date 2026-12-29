@@ -8,6 +8,7 @@
   python entrenar.py duelo nueva.npz - 1000    lo mismo con 1000 partidas
   python entrenar.py reloj nueva.npz red.npz 1000   duelo con el mismo tiempo real por jugada
                                        (el único que admite redes de distinto tamaño)
+  python entrenar.py libro red.npz 1000     la misma red con libro de aperturas y sin él (pip install chess)
 """
 import glob
 import multiprocessing
@@ -22,6 +23,7 @@ from numba import njit
 if __name__ == "__main__" and sys.argv[1:2] == ["duelo"] and sys.argv[2:]:
     os.environ["AJEDREZ_RED"] = sys.argv[2]     # ajedrez.py toma el tamaño de esta red al importarse
 import ajedrez as A
+import libro as L
 
 DATOS = os.path.join(A.AQUI, "datos")
 ATAQUES = os.path.join(A.AQUI, "datos_ataque")
@@ -418,8 +420,12 @@ def _arrancar(ruta, segundos):
     return proceso, aqui
 
 
-def duelo_reloj(a, b=None, partidas=1000, segundos=0.03):
-    """Como duelo(), pero con el mismo tiempo real por jugada y cada motor en su propio proceso."""
+def duelo_reloj(a, b=None, partidas=1000, segundos=0.03, con_libro=False):
+    """Como duelo(), pero con el mismo tiempo real por jugada y cada motor en su propio proceso.
+
+    con_libro: a juega con el libro de aperturas y b sin él, tras 0 a 4 medias jugadas de aperturas.txt.
+    """
+    libro, salidas = (L.cargar(), L.salidas()) if con_libro else ({}, [])
     # Uno detrás de otro: si son del mismo tamaño, el segundo aprovecha lo que compiló el primero
     procesos, tubos = zip(*(_arrancar(r, segundos) for r in (a, b)))
     pares, prof, tiempo = [], ([], []), ([], [])
@@ -431,7 +437,11 @@ def duelo_reloj(a, b=None, partidas=1000, segundos=0.03):
 
         def una(sem, largo, a_blancas):
             A.poner_fen(E, A.INICIAL)
-            if not apertura(E, sem, largo):
+            if con_libro:
+                r = np.random.default_rng(sem)
+                for m in salidas[r.integers(len(salidas))][:r.integers(5)]:
+                    A.mover(E, m)
+            elif not apertura(E, sem, largo):
                 return None
             hechas = [None] + [int(M[A.UNDO + 10 * k]) for k in range(M[A.SP])]
             faltan = [hechas, hechas[:]]        # lo que cada motor aún no sabe
@@ -443,11 +453,13 @@ def duelo_reloj(a, b=None, partidas=1000, segundos=0.03):
                     w = f[0] if f else 0.5
                     break
                 k = 0 if blancas == a_blancas else 1
-                tubos[k][i].send(faltan[k])
-                faltan[k] = []
-                m, s, d, t = tubos[k][i].recv()
-                prof[k].append(d)
-                tiempo[k].append(t)
+                m, s = L.consultar(libro, E) if k == 0 else None, 0
+                if m is None:
+                    tubos[k][i].send(faltan[k])
+                    faltan[k] = []
+                    m, s, d, t = tubos[k][i].recv()
+                    prof[k].append(d)
+                    tiempo[k].append(t)
                 racha = racha + 1 if abs(s) > 1500 else 0
                 if racha >= 4 or abs(s) > A.MATE - 500:
                     w = 1.0 if (s > 0) == blancas else 0.0
@@ -481,6 +493,8 @@ if __name__ == "__main__":
         examen(*resto)
     elif orden == "reloj":
         duelo_reloj(resto[0], None if resto[1:2] in ([], ["-"]) else resto[1], *map(int, resto[2:3]))
+    elif orden == "libro":
+        duelo_reloj(resto[0], resto[0], *map(int, resto[1:2]), con_libro=True)
     elif orden == "duelo":
         duelo(resto[0], None if resto[1:2] in ([], ["-"]) else resto[1], *map(int, resto[2:3]))
     else:

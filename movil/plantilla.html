@@ -18,6 +18,7 @@ p{margin:0}
 #tablero .c{background:var(--claro)}#tablero .o{background:var(--oscuro)}
 #tablero .u{background:color-mix(in srgb,var(--coral) 45%,var(--claro))}#tablero .o.u{background:color-mix(in srgb,var(--coral) 60%,var(--oscuro))}
 #tablero .e{box-shadow:inset 0 0 0 4px var(--coral)}
+input{width:24px;height:24px;margin:0;accent-color:var(--coral)}
 .d::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--coral)}
 .d.p::after{inset:4%;background:none;border:4px solid var(--coral)}
 #tablero .j{background:radial-gradient(#ff3b20,#ff6f4e 45%,transparent 72%),var(--claro)}
@@ -32,7 +33,7 @@ p{margin:0}
 #mandos button,select,#corona button{font:600 16px Archivo,system-ui,sans-serif;min-height:46px;border:0;border-radius:8px;background:var(--hondo);color:var(--tinta);padding:8px 12px;cursor:pointer;width:100%}
 #mandos .fuerte{background:var(--coral);color:#2a0d05}
 label{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
-:is(#mandos button,select,#corona button):focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+:is(#mandos button,select,input,#corona button):focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 #jugadas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-variant-numeric:tabular-nums;max-height:190px;overflow-y:auto}
 #jugadas b{color:var(--suave);font-weight:500}
 aside{display:grid;gap:16px;align-content:start}
@@ -50,6 +51,7 @@ footer{color:var(--suave);font-size:14px}
 <div id="corona" role="group" aria-label="Elige pieza para coronar"></div>
 <div id="mandos">
 <label for="nivel">Nivel <select id="nivel"><option value="0">Fácil</option><option value="0.2">Rápido (0,2 s)</option><option value="1" selected>Normal (1 s)</option><option value="3">Fuerte (3 s)</option><option value="10">Muy fuerte (10 s)</option></select></label>
+<label for="conlibro"><input type="checkbox" id="conlibro" autocomplete="off"> Libro de aperturas (no en Fácil)</label>
 <button id="blancas" class="fuerte">Jugar con blancas</button><button id="negras" class="fuerte">Jugar con negras</button>
 <button id="atras">Deshacer</button><button id="copiar">Copiar partida</button>
 </div>
@@ -58,6 +60,7 @@ footer{color:var(--suave);font-size:14px}
 </aside>
 </main>
 <script id="datos" type="text/plain">@@DATOS@@</script>
+<script id="libro" type="text/plain">@@LIBRO@@</script>
 <script>
 /* Motor: traducción directa de ajedrez.py. Tablero 0x88; jugada = origen | destino<<7 | promoción<<14 | tipo<<17 */
 function motor(bytes, bits) {
@@ -403,9 +406,21 @@ function motor(bytes, bits) {
     '<path d="M21 4h3v3h3v3h-3v4c6-3.500 13-1 13 5 0 5.500-5 9-6 15.500H14C13 28 8 24.500 8 19c0-6 7-8.500 13-5v-4h-3V7h3z"/><path d="M22.500 14v14" class="r"/>'];
   const pieza = p => { const n = p >> 3, f = n ? "#13262d" : "#fff", b = n ? "#dfe9ec" : "#13262d";
     return `<svg viewBox="4 1 37 41" aria-hidden="true" fill="${f}" stroke="${b}" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round">${(DIB[p & 7] + PIE).replaceAll('class="v"', `fill="${b}" stroke="none"`).replaceAll('class="r"', 'fill="none"')}</svg>`; };
-  let jugadas = [], humano = 0, elegida = -1, pensando = 0, fin = null, info = null, obrero, turnoId = 0;
+  let jugadas = [], humano = 0, elegida = -1, pensando = 0, fin = null, info = null, obrero, turnoId = 0, limpiar = 1;
   const CLAVE = "ajedrez-bot-v3";
 
+  /* libro de aperturas: tablero -> [[jugada, peso]], igual que libro.py */
+  const LIBRO = new Map(), clave = () => J.BD.join("") + J.turno(), uci = m => J.nombre(m & 127) + J.nombre(m >> 7 & 127) + ["", "", "n", "b", "r", "q"][m >> 14 & 7];
+  for (const l of $("libro").textContent.split("\n")) {
+    const [camino, buenas] = l.split(">").map(x => x.trim().split(/\s+/).filter(Boolean)), legal = t => J.legales().find(m => uci(m) === t);
+    J.inicio(); for (const t of camino) J.mover(legal(t));
+    LIBRO.set(clave(), buenas.map(x => { const [t, p] = x.split(":"); return [legal(t), +p]; }));
+  }
+  J.inicio();
+  function delLibro() {
+    const ms = J.legales(), b = (LIBRO.get(clave()) || []).filter(x => ms.includes(x[0])); let r = Math.random() * b.reduce((a, x) => a + x[1], 0);
+    return b.find(x => (r -= x[1]) < 0)?.[0];
+  }
   function crearObrero() {
     obrero?.terminate();
     const cod = `${motor};let M;onmessage=e=>{const d=e.data;if(d.b){M=motor(d.b,20);M.pensar(.15);M.limpiar();return}if(d.nueva)M.limpiar();M.inicio();d.jugadas.forEach(M.mover);postMessage({id:d.id,...(d.seg?M.pensar(d.seg):M.pensarFacil())})}`;
@@ -416,10 +431,12 @@ function motor(bytes, bits) {
   }
   function turnoBot() {
     if (fin || jugadas.length % 2 === humano) return;
-    pensando = ++turnoId; obrero.postMessage({ id: pensando, jugadas, seg: +$("nivel").value, nueva: jugadas.length < 2 });
+    const id = pensando = ++turnoId, seg = +$("nivel").value, m = seg && $("conlibro").checked ? delLibro() : undefined;   /* en Fácil no hay libro */
+    if (m !== undefined) return setTimeout(() => { if (id === pensando) { pensando = 0; info = { libro: 1 }; hacer(m); } }, 400);
+    obrero.postMessage({ id, jugadas, seg, nueva: limpiar }); limpiar = 0;
   }
   function hacer(m) { J.mover(m); jugadas.push(m); elegida = -1; fin = J.final(); turnoBot(); guardar(); pintar(); }
-  function nueva(h) { if (pensando) { pensando = 0; crearObrero(); } J.inicio(); jugadas = []; humano = h; elegida = -1; fin = info = null; turnoBot(); guardar(); pintar(); }
+  function nueva(h) { if (pensando) { pensando = 0; crearObrero(); } J.inicio(); jugadas = []; humano = h; elegida = -1; fin = info = null; limpiar = 1; turnoBot(); guardar(); pintar(); }
   function atras() {
     if (!jugadas.length) return;
     if (pensando) { pensando = 0; crearObrero(); }
@@ -452,7 +469,8 @@ function motor(bytes, bits) {
     const t = lista(ES);
     $("jugadas").innerHTML = t.map((j, i) => i % 2 ? "" : `<li><b>${i / 2 + 1}.</b> ${j} ${t[i + 1] ?? ""}</li>`).join(""); $("jugadas").scrollTop = 1e6;
     $("estado").textContent = fin ? (fin[0] === .5 ? "Tablas" : fin[0] === (humano ? 0 : 1) ? "¡Has ganado!" : "Gana el bot") + ": " + fin[1] : pensando ? "El bot está pensando…" : (jugadas.length ? "Te toca" : "Te toca: juegas con blancas") + (rey >= 0 ? ". Estás en jaque" : "");
-    if (info) {
+    if (info?.libro) { $("barra").firstChild.style.width = "50%"; $("dato").textContent = "Jugada de libro: ya la tenía estudiada"; }
+    else if (info) {
       const mate = Math.abs(info.s) > 30000; $("barra").firstChild.style.width = 100 / (1 + Math.exp(-info.s / 250)) + "%";
       $("dato").textContent = `Blancas ${mate ? (info.s > 0 ? "dan" : "reciben") + " mate" : (info.s / 100).toLocaleString("es", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "always" })} · profundidad ${info.d} · ${Math.round(info.nodos / Math.max(info.ms, 1)).toLocaleString("es")} mil posiciones/s`;
     } else { $("barra").firstChild.style.width = "50%"; $("dato").textContent = "La barra enseña quién va mejor, según el bot"; }

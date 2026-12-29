@@ -7,6 +7,7 @@ import chess
 import numpy as np
 
 import ajedrez as A
+import libro
 
 PERFT = [
     (A.INICIAL, 5, 4865609),
@@ -95,7 +96,34 @@ def facil(partidas=10):
     print("nivel fácil: bien")
 
 
+def aperturas(partidas=200):
+    """El libro solo da jugadas legales, también si se llega a la posición por otro orden, y fuera de él calla."""
+    l, E = libro.cargar(), A.crear(None, 4)
+    assert len(l) > 500
+    usadas = 0
+    for i in range(partidas):               # i % 2: el color del bot; el rival juega al azar o por el libro
+        A.poner_fen(E, A.INICIAL)
+        for n in range(30):
+            ms = A.legales(E)
+            m = libro.consultar(l, E)
+            assert m is None or m in ms
+            usadas += m is not None and n % 2 == i % 2
+            if m is None and n % 2 == i % 2:
+                break
+            A.mover(E, m if m is not None and random.random() < 0.8 else random.choice(ms))
+    lleno = []
+    for orden in ("d2d4 d7d5 g1f3", "g1f3 d7d5 d2d4"):
+        A.poner_fen(E, A.INICIAL)
+        for t in orden.split():
+            A.mover(E, next(m for m in A.legales(E) if A.texto(m) == t))
+        lleno.append(l.get(int(E.m[A.HASH])))
+    assert lleno[0] and lleno[0] == lleno[1]
+    A.poner_fen(E, TACTICAS[0][0])
+    assert libro.consultar(l, E) is None and libro.consultar({}, E) is None
+    print(f"libro: bien, {len(l)} posiciones, {usadas / partidas:.1f} jugadas de libro por partida")
+
+
 if __name__ == "__main__":
     # sin argumentos lo prueba todo; con nombres, solo esas partes
-    for f in sys.argv[1:] or ("reglas", "al_azar", "facil", "tacticas"):
+    for f in sys.argv[1:] or ("reglas", "al_azar", "facil", "aperturas", "tacticas"):
         globals()[f]()

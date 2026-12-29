@@ -22,6 +22,8 @@ partes += [A.MGT.astype("<i2"), A.EGT.astype("<i2")]
 datos = base64.b64encode(b"".join(x.tobytes() for x in partes)).decode()
 with open(os.path.join(aqui, "plantilla.html"), encoding="utf8") as f:
     html = f.read().replace("@@DATOS@@", datos)
+with open(os.path.join(os.path.dirname(aqui), "libro.txt"), encoding="utf8") as f:
+    html = html.replace("@@LIBRO@@", f.read().strip("\n"))
 with open(salida, "w", encoding="utf8", newline="\n") as f:
     f.write(html)
 print(f"{salida}: {len(html) / 1e6:.2f} MB")

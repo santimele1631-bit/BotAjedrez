@@ -17,7 +17,7 @@ pip install -r requirements.txt
 python jugar.py
 ```
 
-Puedes elegir color, deshacer jugadas y poner cinco niveles: uno fácil para principiantes y cuatro fuertes, de 0,2 a 10 segundos por jugada.
+Puedes elegir color, deshacer jugadas y poner cinco niveles: uno fácil para principiantes y cuatro fuertes, de 0,2 a 10 segundos por jugada. También puedes encender un libro de aperturas, que viene apagado.
 
 **En el móvil:** descarga [`movil/ajedrez-movil.html`](movil/ajedrez-movil.html) y ábrelo en el navegador. Todo va dentro de ese archivo y el bot piensa en el propio teléfono. Lleva la red v4; para ponerle otra de 64 neuronas, usa `python movil/crear.py nueva.npz movil/ajedrez-movil.html`.
 
@@ -36,16 +36,22 @@ El Elo se midió contra Stockfish con la fuerza limitada, a 0,3 segundos por jug
 
 En el duelo directo, la v4 ganó a la v3 por 62,4 % en 1.004 partidas, unos +88 de Elo (entre +69 y +108). Es menos que la diferencia de la tabla, pero cabe dentro de sus márgenes, y el duelo es la medida más precisa de las dos.
 
-Partidas contra los bots de chess.com, con hasta 10 segundos por jugada:
+Partidas contra los bots de chess.com, con hasta 10 segundos por jugada (la segunda contra Maximum la jugó la versión del navegador, más lenta, con 25):
 
 | Rival | Resultado |
 |---|---|
 | Master (2500) | [ganada](partida-master-1.pgn), [ganada](partida-master-2.pgn) |
 | Magnus Carlsen, bot (2882) | [ganada](partida-magnus.pgn), [tablas](partida-magnus-2.pgn) |
-| Maximum (3200) | [tablas](partida-maximum.pgn) |
+| Maximum (3200) | [tablas](partida-maximum.pgn), [ganada](partida-maximum-2.pgn) |
 | GothamChess, bot (2500) | [perdida](partida-gothamchess.pgn) (v2), [perdida](partida-gothamchess-2.pgn) (v3), [tablas](partida-gothamchess-3.pgn) (v4) |
 
 **Puntos débiles:** a veces se cree mejor en finales que son tablas, y las dos derrotas llegaron por descuidar su rey. La v4 se entrenó justo para corregir lo segundo.
+
+## Libro de aperturas
+
+`libro.txt` tiene 1.009 posiciones con las jugadas que Stockfish 19 da por buenas, hasta 0,25 peones peores que la mejor, y el bot elige una al azar. Sirve para que no juegue siempre lo mismo, no para que sea más fuerte: en 1.004 partidas de la misma red con libro contra sin libro quedó en 49,4 % (−4 de Elo, entre −21 y +12). Por eso viene apagado, y en el nivel fácil no se usa.
+
+Las aperturas de partida están en `aperturas.txt`. Para rehacer el libro, con Stockfish en la variable `STOCKFISH` y `pip install chess`: `python libro.py 2000`.
 
 ## Cómo funciona
 
@@ -76,6 +82,7 @@ Las posiciones de ataque necesitan [Stockfish](https://stockfishchess.org/downlo
 | `jugar.py`, `jugar.bat` | La ventana para jugar |
 | `entrenar.py` | Partidas contra sí mismo, entrenamiento y duelos |
 | `ataques.py` | Posiciones de ataque con nota de Stockfish |
+| `libro.py`, `libro.txt`, `aperturas.txt` | El libro de aperturas y cómo se fabrica |
 | `prueba_ajedrez.py` | Pruebas del motor (`pip install chess`) |
 | `movil/` | La versión para el navegador |
 | `red*.npz` | Las redes, de la v1 a la v4 |

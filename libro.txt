@@ -1,0 +1,1009 @@
+ > d2d4:36 e2e4:24 g1f3:23 g2g3:17
+a2a3 > e7e5:55 g7g6:17 c7c5:16 g8f6:12
+a2a3 c7c5 c2c3 > e7e6:39 g8f6:34 d7d5:26
+a2a3 c7c5 e2e3 > d7d5:41 b8c6:36 g8f6:23
+a2a3 c7c5 e2e4 > g7g6:45 b8c6:37 d7d6:18
+a2a3 c7c5 g1f3 > d7d5:49 g8f6:35 b8c6:17
+a2a3 e7e5 c2c4 > g8f6:36 g8e7:34 g7g6:30
+a2a3 e7e5 c2c4 g8f6 b1c3 > d7d5:44 c7c6:29 g7g6:27
+a2a3 e7e5 d2d4 > e5d4:100
+a2a3 e7e5 d2d4 e5d4 c1f4 > d8f6:100
+a2a3 e7e5 d2d4 e5d4 c2c3 > d4c3:100
+a2a3 e7e5 d2d4 e5d4 c2c3 d4c3 b1c3 > f8c5:38 b8c6:31 d7d6:31
+a2a3 e7e5 d2d4 e5d4 d1d4 > b8c6:100
+a2a3 e7e5 d2d4 e5d4 g1f3 > d7d5:58 g8f6:23 f8e7:19
+a2a3 e7e5 e2e3 > d7d5:39 g8f6:34 b8c6:28
+a2a3 e7e5 e2e4 > g8f6:71 b8c6:21 f8c5:9
+a2a3 e7e5 e2e4 b8c6 b1c3 > g8f6:48 g7g6:27 f8e7:25
+a2a3 e7e5 e2e4 b8c6 d2d3 > f8c5:43 g8e7:33 g7g6:25
+a2a3 e7e5 e2e4 b8c6 f1c4 > g8f6:79 f8c5:21
+a2a3 e7e5 e2e4 b8c6 g1f3 > g8f6:60 g7g6:27 f8e7:14
+a2a3 e7e5 e2e4 g8f6 b1c3 > b8c6:40 f8c5:40 d7d5:20
+a2a3 e7e5 e2e4 g8f6 b1c3 b8c6 g1f3 > d7d5:82 f8e7:18
+a2a3 e7e5 e2e4 g8f6 d2d3 > d7d5:100
+a2a3 e7e5 e2e4 g8f6 d2d3 d7d5 e4d5 > f6d5:84 d8d5:16
+a2a3 e7e5 e2e4 g8f6 d2d4 > f6e4:83 e5d4:17
+a2a3 e7e5 e2e4 g8f6 g1f3 > b8c6:39 d7d5:32 f6e4:30
+a2a3 g7g6 c2c4 > d7d6:35 g8f6:33 e7e5:33
+a2a3 g7g6 d2d4 > g8f6:74 d7d5:26
+a2a3 g7g6 e2e3 > f8g7:35 g8f6:35 d7d5:30
+a2a3 g7g6 g1f3 > f8g7:36 g8f6:36 d7d5:28
+a2a3 g8f6 c2c4 > c7c5:56 e7e6:22 g7g6:22
+a2a3 g8f6 d2d4 > g7g6:45 d7d5:32 e7e6:23
+a2a3 g8f6 e2e3 > e7e5:39 c7c5:32 g7g6:30
+a2a3 g8f6 g1f3 > g7g6:44 c7c5:34 d7d5:23
+b1c3 > d7d5:76 g8f6:8 c7c5:8 b8c6:8
+b1c3 b8c6 d2d4 > d7d5:100
+b1c3 b8c6 e2e3 > d7d5:38 g8f6:38 a7a6:24
+b1c3 b8c6 e2e4 > e7e5:100
+b1c3 b8c6 g1f3 > d7d5:73 g8f6:27
+b1c3 c7c5 a2a4 > g7g6:40 b8c6:31 g8f6:29
+b1c3 c7c5 d2d4 > c5d4:53 d7d5:47
+b1c3 c7c5 g1f3 > d7d5:100
+b1c3 d7d5 d2d4 > g8f6:65 c7c5:23 c8f5:12
+b1c3 d7d5 d2d4 c7c5 c1f4 > b8c6:74 g8f6:26
+b1c3 d7d5 d2d4 c7c5 e2e4 > d5e4:69 g8f6:31
+b1c3 d7d5 d2d4 g8f6 c1f4 > c7c5:58 c8f5:22 e7e6:21
+b1c3 d7d5 d2d4 g8f6 c1f4 c7c5 e2e3 > c5d4:59 c8g4:34 a7a6:7
+b1c3 d7d5 d2d4 g8f6 c1f4 c7c5 e2e3 c5d4 e3d4 > a7a6:63 c8g4:23 d8a5:14
+b1c3 d7d5 d2d4 g8f6 c1g5 > b8d7:60 h7h6:24 c7c5:15
+b1c3 d7d5 e2e3 > g8f6:45 e7e6:28 c7c5:27
+b1c3 d7d5 e2e3 g8f6 d2d4 > e7e6:34 c7c5:34 a7a6:32
+b1c3 d7d5 e2e3 g8f6 f2f4 > g7g6:52 c7c5:27 e7e6:21
+b1c3 d7d5 e2e3 g8f6 g1f3 > e7e6:48 b7b6:27 c7c5:25
+b1c3 d7d5 e2e4 > d5d4:100
+b1c3 d7d5 e2e4 d5d4 c3b1 > g8f6:100
+b1c3 d7d5 e2e4 d5d4 c3b1 g8f6 d1f3 > d8d6:48 a7a6:28 g7g6:24
+b1c3 d7d5 e2e4 d5d4 c3b1 g8f6 d2d3 > e7e5:45 b8c6:28 c7c5:27
+b1c3 d7d5 e2e4 d5d4 c3b1 g8f6 e4e5 > f6d5:84 f6g4:16
+b1c3 d7d5 e2e4 d5d4 c3b1 g8f6 e4e5 f6d5 c2c4 > d5b4:49 d5b6:37 d5f4:14
+b1c3 d7d5 e2e4 d5d4 c3b1 g8f6 f1d3 > b8d7:40 b8c6:38 g7g5:22
+b1c3 d7d5 e2e4 d5d4 c3b5 > e7e5:45 a7a6:39 b8c6:16
+b1c3 d7d5 e2e4 d5d4 c3b5 a7a6 b5a3 > e7e5:55 b8c6:45
+b1c3 d7d5 e2e4 d5d4 c3d5 > e7e5:54 c7c6:28 e7e6:18
+b1c3 d7d5 e2e4 d5d4 c3d5 e7e5 c2c3 > c7c6:65 a7a5:35
+b1c3 d7d5 e2e4 d5d4 c3e2 > e7e5:100
+b1c3 d7d5 e2e4 d5d4 c3e2 e7e5 a2a3 > a7a5:34 g7g6:34 c7c5:32
+b1c3 d7d5 e2e4 d5d4 c3e2 e7e5 d2d3 > c7c5:50 f8d6:34 g8e7:16
+b1c3 d7d5 e2e4 d5d4 c3e2 e7e5 e2g3 > c8e6:100
+b1c3 d7d5 e2e4 d5d4 c3e2 e7e5 e2g3 c8e6 f1b5 > c7c6:78 b8d7:22
+b1c3 d7d5 e2e4 d5d4 c3e2 e7e5 f2f4 > g8f6:40 b8c6:33 e5f4:27
+b1c3 d7d5 g1f3 > g8f6:40 d5d4:31 c7c5:29
+b1c3 d7d5 g1f3 c7c5 e2e3 > e7e6:49 g8f6:35 a7a6:17
+b1c3 d7d5 g1f3 d5d4 c3b1 > b8c6:46 c7c5:27 g8f6:27
+b1c3 d7d5 g1f3 d5d4 c3e4 > e7e5:42 f7f5:40 b8c6:18
+b1c3 d7d5 g1f3 g8f6 d2d4 > c7c5:44 e7e6:39 a7a6:17
+b1c3 g8f6 d2d4 > d7d5:100
+b1c3 g8f6 e2e3 > d7d5:40 c7c5:37 e7e6:23
+b1c3 g8f6 e2e4 > e7e5:76 d7d5:24
+b1c3 g8f6 g1f3 > d7d5:81 e7e6:19
+b2b3 > e7e5:62 g8f6:13 c7c5:13 d7d5:12
+b2b3 c7c5 c1b2 > g8f6:40 b8c6:40 e7e6:19
+b2b3 c7c5 c2c4 > g8f6:41 b8c6:36 e7e6:23
+b2b3 c7c5 e2e3 > g8f6:42 b8c6:34 e7e5:24
+b2b3 c7c5 g1f3 > g8f6:34 b8c6:34 d7d5:32
+b2b3 d7d5 c1b2 > c8f5:46 g8f6:31 c8g4:24
+b2b3 d7d5 d2d4 > c7c5:51 g8f6:32 c8f5:17
+b2b3 d7d5 e2e3 > e7e5:84 b8c6:16
+b2b3 d7d5 g1f3 > g8f6:36 c8g4:33 c8f5:31
+b2b3 e7e5 c1b2 > b8c6:94 d7d6:6
+b2b3 e7e5 c1b2 b8c6 c2c4 > g8e7:58 g8f6:42
+b2b3 e7e5 c1b2 b8c6 d2d3 > d7d5:53 f8c5:25 g8f6:22
+b2b3 e7e5 c1b2 b8c6 e2e3 > g8f6:59 d7d5:24 a7a6:17
+b2b3 e7e5 c1b2 b8c6 e2e3 d7d5 f1b5 > f8d6:36 e5e4:34 f7f6:30
+b2b3 e7e5 c1b2 b8c6 e2e3 g8f6 c2c4 > d7d5:70 h7h5:15 f8e7:15
+b2b3 e7e5 c1b2 b8c6 e2e3 g8f6 f1b5 > f8d6:53 d8e7:25 e5e4:22
+b2b3 e7e5 c1b2 b8c6 e2e3 g8f6 g1f3 > e5e4:82 d7d6:18
+b2b3 e7e5 c1b2 b8c6 g1f3 > e5e4:100
+b2b3 e7e5 c1b2 b8c6 g1f3 e5e4 f3d4 > c6d4:79 h7h5:21
+b2b3 e7e5 c1b2 b8c6 g1f3 e5e4 f3d4 c6d4 b2d4 > d7d5:79 g8e7:21
+b2b3 e7e5 c1b2 b8c6 g1f3 e5e4 f3e5 > h7h5:35 c6e5:35 g8f6:30
+b2b3 e7e5 c2c4 > b8c6:38 g8e7:33 g8f6:29
+b2b3 e7e5 d2d3 > d7d5:53 b8c6:33 f7f6:13
+b2b3 e7e5 e2e3 > d7d5:69 b8c6:16 g8f6:15
+b2b3 g8f6 c1b2 > c7c5:38 d7d5:33 g7g6:29
+b2b3 g8f6 d2d4 > c7c5:80 d7d5:20
+b2b3 g8f6 e2e3 > d7d5:43 e7e5:33 g7g6:25
+b2b3 g8f6 g1f3 > c7c5:62 d7d5:23 g7g6:15
+b2b4 > e7e5:58 g8f6:19 d7d5:13 e7e6:9
+b2b4 d7d5 a2a3 > e7e5:52 b8d7:33 g8f6:15
+b2b4 d7d5 c1b2 > b8d7:40 g8f6:38 e7e6:22
+b2b4 d7d5 e2e3 > e7e5:40 b8d7:40 g8f6:19
+b2b4 d7d5 g1f3 > g8f6:36 b8d7:32 e7e5:32
+b2b4 e7e5 a2a3 > d7d5:100
+b2b4 e7e5 a2a3 d7d5 c1b2 > b8d7:72 f8d6:28
+b2b4 e7e5 a2a3 d7d5 e2e3 > c7c6:40 c8e6:33 f8d6:27
+b2b4 e7e5 b4b5 > d7d5:46 a7a6:43 e5e4:10
+b2b4 e7e5 c1b2 > f8b4:85 g8f6:10 d7d5:6
+b2b4 e7e5 c1b2 f8b4 a2a3 > b4d6:100
+b2b4 e7e5 c1b2 f8b4 b2e5 > g8f6:100
+b2b4 e7e5 c1b2 f8b4 b2e5 g8f6 c2c3 > b4e7:41 b8c6:33 b4a5:26
+b2b4 e7e5 c1b2 f8b4 b2e5 g8f6 e2e3 > d7d5:53 e8g8:31 b8c6:16
+b2b4 e7e5 c1b2 f8b4 b2e5 g8f6 e2e3 d7d5 c2c3 > b4d6:64 b4e7:24 b4f8:12
+b2b4 e7e5 c1b2 f8b4 b2e5 g8f6 e5f6 > d8f6:100
+b2b4 e7e5 c1b2 f8b4 b2e5 g8f6 e5f6 d8f6 c2c3 > e8g8:40 d7d5:31 c7c6:29
+b2b4 e7e5 c1b2 f8b4 b2e5 g8f6 g2g3 > e8g8:41 b4a5:31 d7d5:28
+b2b4 e7e5 c1b2 g8f6 a2a3 > d7d6:38 d8e7:31 a7a5:31
+b2b4 e7e5 d2d4 > f8b4:35 e5d4:33 d7d5:33
+b2b4 e7e6 a2a3 > g8f6:37 d7d5:37 b7b6:26
+b2b4 e7e6 b4b5 > a7a6:82 c7c6:18
+b2b4 e7e6 c1b2 > d7d5:43 g8f6:29 c7c6:29
+b2b4 e7e6 c2c3 > e6e5:49 d7d5:33 g8f6:18
+b2b4 g8f6 a2a3 > d7d5:36 a7a5:32 c7c5:32
+b2b4 g8f6 c1b2 > e7e6:43 d7d5:38 c7c6:19
+b2b4 g8f6 d2d4 > d7d5:37 e7e6:35 b7b6:28
+b2b4 g8f6 g1f3 > d7d5:46 e7e5:33 e7e6:21
+c2c3 > d7d5:42 e7e5:27 g8f6:17 e7e6:13
+c2c3 d7d5 a2a3 > g8f6:37 b8d7:35 e7e5:28
+c2c3 d7d5 d2d4 > g8f6:60 c8f5:21 e7e6:19
+c2c3 d7d5 d2d4 c8f5 c1f4 > e7e6:42 g8f6:32 c7c6:26
+c2c3 d7d5 d2d4 c8f5 c3c4 > e7e6:43 g8f6:36 c7c6:21
+c2c3 d7d5 d2d4 c8f5 d1b3 > e7e6:50 g8f6:31 b7b6:18
+c2c3 d7d5 d2d4 c8f5 g1f3 > g8f6:47 b8d7:27 e7e6:26
+c2c3 d7d5 d2d4 e7e6 c1f4 > g8f6:34 f8d6:34 c7c5:32
+c2c3 d7d5 d2d4 e7e6 g1f3 > c7c5:50 g8f6:36 f8e7:14
+c2c3 d7d5 d2d4 e7e6 g2g3 > g8f6:36 c7c5:33 f8e7:31
+c2c3 d7d5 d2d4 g8f6 a2a4 > c7c5:45 c8f5:30 e7e6:25
+c2c3 d7d5 d2d4 g8f6 c1f4 > c8f5:54 e7e6:23 c7c5:23
+c2c3 d7d5 d2d4 g8f6 e2e3 > e7e6:38 b8d7:35 g7g6:27
+c2c3 d7d5 d2d4 g8f6 g1f3 > c8f5:37 e7e6:35 c7c5:28
+c2c3 d7d5 g1f3 > g8f6:47 e7e6:27 b8d7:26
+c2c3 d7d5 h2h3 > e7e5:40 b8c6:35 e7e6:25
+c2c3 d7d5 h2h3 e7e5 d2d4 > e5d4:39 b8c6:32 b8d7:30
+c2c3 e7e5 a2a3 > b8c6:42 d7d5:34 g8f6:24
+c2c3 e7e5 d2d3 > d7d5:40 b8c6:35 g8f6:25
+c2c3 e7e5 d2d4 > e5e4:61 e5d4:22 d8e7:17
+c2c3 e7e5 d2d4 e5d4 c3d4 > d7d5:37 g8f6:37 f8b4:25
+c2c3 e7e5 d2d4 e5e4 a2a3 > c7c6:37 d7d5:35 f8e7:28
+c2c3 e7e5 d2d4 e5e4 c1f4 > d7d5:54 g8f6:24 c7c6:21
+c2c3 e7e5 d2d4 e5e4 c3c4 > c7c6:100
+c2c3 e7e5 d2d4 e5e4 d4d5 > h7h6:40 f8c5:40 c7c6:20
+c2c3 e7e5 e2e4 > d7d5:47 g8f6:41 b8c6:12
+c2c3 e7e6 a2a3 > c7c5:39 g8f6:32 d7d5:30
+c2c3 e7e6 d2d4 > g8f6:45 d7d5:39 f7f5:16
+c2c3 e7e6 e2e4 > d7d5:74 c7c5:26
+c2c3 e7e6 g1f3 > d7d5:41 g8f6:31 b7b6:28
+c2c3 g8f6 d2d3 > d7d5:51 b8c6:24 e7e5:24
+c2c3 g8f6 d2d4 > c7c5:37 d7d5:35 g7g6:28
+c2c3 g8f6 g1f3 > g7g6:39 e7e6:30 c7c5:30
+c2c3 g8f6 h2h3 > e7e5:38 b8c6:31 d7d5:31
+c2c4 > e7e5:43 e7e6:31 c7c5:16 g8f6:11
+c2c4 c7c5 b1c3 > g7g6:43 g8f6:29 b8c6:29
+c2c4 c7c5 e2e3 > e7e6:39 g7g6:30 g8f6:30
+c2c4 c7c5 g1f3 > g8f6:73 b8c6:20 e7e6:7
+c2c4 c7c5 g1f3 g8f6 b1c3 > b8c6:43 d7d5:30 e7e6:26
+c2c4 c7c5 g1f3 g8f6 b1c3 b8c6 g2g3 > d7d5:43 g7g6:41 e7e6:16
+c2c4 c7c5 g2g3 > g7g6:36 b8c6:34 g8f6:30
+c2c4 e7e5 b1c3 > g8f6:56 f8b4:34 b8c6:10
+c2c4 e7e5 b1c3 f8b4 c3d5 > a7a5:45 b4e7:43 b8a6:12
+c2c4 e7e5 b1c3 f8b4 e2e3 > g8f6:45 b4c3:42 g8e7:13
+c2c4 e7e5 b1c3 f8b4 e2e4 > g8f6:36 d7d6:33 b8c6:31
+c2c4 e7e5 b1c3 f8b4 g2g3 > g8f6:46 b4c3:35 c7c6:19
+c2c4 e7e5 b1c3 g8f6 d2d3 > b8c6:35 d7d5:35 f8e7:29
+c2c4 e7e5 b1c3 g8f6 e2e3 > b8c6:48 f8b4:32 f8e7:20
+c2c4 e7e5 b1c3 g8f6 g1f3 > b8c6:100
+c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 d2d3 > d7d5:45 f8b4:37 a7a5:19
+c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 e2e3 > f8b4:76 f8e7:24
+c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 e2e4 > f8b4:70 a7a5:15 a7a6:15
+c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 > d7d5:79 f8b4:15 f8c5:5
+c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 d7d5 c4d5 > f6d5:100
+c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 d7d5 c4d5 f6d5 f1g2 > d5b6:63 f8c5:21 d5c3:16
+c2c4 e7e5 b1c3 g8f6 g2g3 > f8b4:48 c7c6:27 h7h6:25
+c2c4 e7e5 d2d3 > f8b4:36 g8f6:34 g8e7:30
+c2c4 e7e5 e2e3 > g8f6:51 b8c6:34 g7g6:15
+c2c4 e7e6 b1c3 > d7d5:75 c7c5:14 f8b4:11
+c2c4 e7e6 b1c3 d7d5 c4d5 > e6d5:100
+c2c4 e7e6 b1c3 d7d5 d2d4 > g8f6:52 c7c5:27 f8b4:21
+c2c4 e7e6 b1c3 d7d5 d2d4 c7c5 c4d5 > e6d5:81 c5d4:19
+c2c4 e7e6 b1c3 d7d5 d2d4 g8f6 c1g5 > f8e7:61 c7c5:23 d5c4:16
+c2c4 e7e6 b1c3 d7d5 d2d4 g8f6 c4d5 > e6d5:85 f6d5:15
+c2c4 e7e6 b1c3 d7d5 d2d4 g8f6 g1f3 > c7c5:61 f8e7:26 f8b4:13
+c2c4 e7e6 b1c3 d7d5 e2e3 > c7c5:38 g8f6:31 f8e7:31
+c2c4 e7e6 d2d4 > g8f6:49 d7d5:35 f8b4:17
+c2c4 e7e6 g1f3 > g8f6:42 d7d5:34 c7c5:24
+c2c4 e7e6 g2g3 > d7d5:37 g8f6:32 b8c6:30
+c2c4 g8f6 b1c3 > e7e5:69 c7c6:16 d7d5:15
+d2d3 > d7d5:62 g8f6:14 c7c5:14 b8c6:10
+d2d3 b8c6 c2c4 > e7e5:39 g8f6:34 e7e6:28
+d2d3 b8c6 d3d4 > d7d5:55 g8f6:27 e7e6:18
+d2d3 b8c6 e2e4 > d7d5:39 e7e5:37 g8f6:24
+d2d3 b8c6 g1f3 > d7d5:39 e7e5:30 g8f6:30
+d2d3 c7c5 c2c4 > g8f6:34 e7e6:34 b8c6:32
+d2d3 c7c5 e2e4 > b8c6:39 g7g6:32 d7d6:30
+d2d3 c7c5 g1f3 > g8f6:34 g7g6:34 b8c6:32
+d2d3 c7c5 g2g3 > d7d5:42 b8c6:34 g8f6:24
+d2d3 d7d5 d3d4 > g8f6:41 c7c5:41 e7e6:17
+d2d3 d7d5 e2e4 > d5e4:50 b8c6:27 e7e5:22
+d2d3 d7d5 e2e4 d5e4 d3e4 > d8d1:100
+d2d3 d7d5 e2e4 d5e4 d3e4 d8d1 e1d1 > g8f6:38 e7e5:35 c8d7:27
+d2d3 d7d5 g1f3 > g8f6:74 e7e6:14 g7g6:12
+d2d3 d7d5 g1f3 g8f6 c1f4 > c7c5:63 f6h5:19 e7e6:18
+d2d3 d7d5 g1f3 g8f6 c2c4 > d5c4:59 d5d4:23 c7c6:18
+d2d3 d7d5 g1f3 g8f6 d3d4 > c7c5:67 c8f5:18 e7e6:15
+d2d3 d7d5 g1f3 g8f6 g2g3 > c7c5:37 g7g6:32 b8c6:30
+d2d3 d7d5 g1f3 g8f6 g2g3 b8c6 d3d4 > c8f5:60 g7g6:23 e7e6:17
+d2d3 d7d5 g1f3 g8f6 g2g3 b8c6 f1g2 > e7e5:63 c8f5:19 g7g6:18
+d2d3 d7d5 g1f3 g8f6 g2g3 c7c5 b1a3 > b8c6:58 g7g6:42
+d2d3 d7d5 g1f3 g8f6 g2g3 c7c5 c2c4 > d5c4:49 d5d4:31 b8c6:19
+d2d3 d7d5 g1f3 g8f6 g2g3 c7c5 f1g2 > b8c6:63 e7e6:20 g7g6:17
+d2d3 d7d5 g1f3 g8f6 g2g3 g7g6 b1d2 > a7a5:43 f8g7:31 c7c5:27
+d2d3 d7d5 g1f3 g8f6 g2g3 g7g6 c2c4 > f8g7:52 d5c4:35 b8c6:14
+d2d3 d7d5 g1f3 g8f6 g2g3 g7g6 f1g2 > f8g7:50 b8c6:33 c7c5:17
+d2d3 d7d5 g2g3 > e7e5:52 b8c6:25 g8f6:23
+d2d3 d7d5 g2g3 e7e5 g1f3 > f7f6:39 b8c6:34 f8d6:26
+d2d3 g8f6 c2c4 > e7e6:36 c7c6:34 b8c6:30
+d2d3 g8f6 e2e4 > c7c5:36 e7e5:32 b8c6:32
+d2d3 g8f6 g1f3 > d7d5:47 g7g6:30 c7c5:23
+d2d3 g8f6 g2g3 > e7e5:33 b8c6:33 d7d5:33
+d2d4 > d7d5:45 g8f6:37 c7c6:12 e7e6:5
+d2d4 c7c5 > d4d5:100
+d2d4 c7c5 d4d5 d7d6 > e2e4:43 b1c3:31 g1f3:25
+d2d4 c7c5 d4d5 d7d6 e2e4 e7e6 > g1f3:38 f1b5:36 f1d3:26
+d2d4 c7c5 d4d5 d7d6 e2e4 g8f6 > b1c3:49 f1d3:38 b1d2:13
+d2d4 c7c5 d4d5 e7e5 > e2e4:50 b1c3:25 b1d2:25
+d2d4 c7c5 d4d5 e7e5 e2e4 d7d6 > b1c3:54 g1e2:25 a2a4:21
+d2d4 c7c5 d4d5 e7e6 > e2e4:37 c2c4:37 b1c3:25
+d2d4 c7c5 d4d5 e7e6 e2e4 g8f6 > b1c3:50 d5e6:36 c1g5:14
+d2d4 c7c5 d4d5 g7g6 > e2e4:46 c2c4:31 b1c3:22
+d2d4 c7c5 d4d5 g7g6 e2e4 d7d6 > c2c4:59 f1d3:23 g1f3:18
+d2d4 c7c5 d4d5 g7g6 e2e4 f8g7 > h2h4:36 b1c3:33 g1f3:31
+d2d4 c7c5 d4d5 g8f6 > b1c3:48 c2c4:40 g1f3:12
+d2d4 c7c5 d4d5 g8f6 b1c3 a7a6 > e2e4:50 a2a4:50
+d2d4 c7c5 d4d5 g8f6 b1c3 d7d6 > e2e4:55 a2a4:26 g1f3:19
+d2d4 c7c5 d4d5 g8f6 b1c3 e7e6 > e2e4:77 g1h3:23
+d2d4 c7c5 d4d5 g8f6 b1c3 e7e6 e2e4 d7d6 > a2a4:48 f1d3:26 g1e2:26
+d2d4 c7c5 d4d5 g8f6 b1c3 g7g6 > e2e4:57 g1f3:24 a2a4:18
+d2d4 c7c6 > g1f3:44 e2e4:30 c2c4:26
+d2d4 c7c6 c1f4 > d8b6:53 g8f6:33 d7d5:13
+d2d4 c7c6 c2c4 > d7d5:48 g8f6:42 e7e6:10
+d2d4 c7c6 c2c4 b7b5 > c4b5:83 c4c5:17
+d2d4 c7c6 c2c4 e7e6 > c1f4:38 e2e4:36 b1c3:26
+d2d4 c7c6 g1f3 > g8f6:50 d7d5:50
+d2d4 c7c6 g1f3 d7d6 > c2c4:41 e2e4:38 b1c3:21
+d2d4 c7c6 g1f3 h7h6 > e2e4:52 b1d2:29 b1c3:19
+d2d4 d7d5 > g1f3:45 c2c4:45 c1f4:11
+d2d4 d7d5 c1f4 > g8f6:64 c7c5:20 e7e6:15
+d2d4 d7d5 c1f4 c7c5 > e2e3:46 c2c3:31 g1f3:24
+d2d4 d7d5 c1f4 c8f5 > c2c4:43 g1f3:31 e2e3:25
+d2d4 d7d5 c1f4 e7e6 > g1f3:38 e2e3:35 c2c3:27
+d2d4 d7d5 c1f4 g8f6 > e2e3:60 g1f3:20 b1d2:20
+d2d4 d7d5 c1f4 g8f6 b1d2 > e7e6:41 c8f5:33 c7c5:26
+d2d4 d7d5 c1f4 g8f6 e2e3 > c7c5:73 e7e6:15 c8f5:12
+d2d4 d7d5 c1f4 g8f6 e2e3 c7c5 > c2c3:65 g1f3:18 b1d2:17
+d2d4 d7d5 c1f4 g8f6 e2e3 c7c5 c2c3 > b8c6:62 e7e6:21 d8b6:18
+d2d4 d7d5 c1f4 g8f6 e2e3 c7c5 c2c3 b8c6 > b1d2:64 g1f3:36
+d2d4 d7d5 c2c4 > d5c4:39 e7e6:34 c7c6:26
+d2d4 d7d5 c2c4 b8c6 > b1c3:59 g1f3:21 c4d5:20
+d2d4 d7d5 c2c4 b8c6 b1c3 d5c4 > g1f3:80 d4d5:20
+d2d4 d7d5 c2c4 b8c6 b1c3 d5c4 g1f3 g8f6 > e2e4:66 d4d5:34
+d2d4 d7d5 c2c4 b8c6 b1c3 e7e6 > g1f3:46 e2e3:33 c1f4:22
+d2d4 d7d5 c2c4 b8c6 b1c3 g8f6 > g1f3:100
+d2d4 d7d5 c2c4 b8c6 c4d5 d8d5 > e2e3:74 g1f3:26
+d2d4 d7d5 c2c4 c7c5 > c4d5:62 g1f3:20 b1c3:19
+d2d4 d7d5 c2c4 c7c6 > g1f3:49 c4d5:33 b1c3:18
+d2d4 d7d5 c2c4 c7c6 c4d5 > c6d5:100
+d2d4 d7d5 c2c4 c7c6 c4d5 c6d5 > b1c3:65 g1f3:18 c1f4:18
+d2d4 d7d5 c2c4 c7c6 c4d5 c6d5 b1c3 > g8f6:58 e7e6:24 b8c6:18
+d2d4 d7d5 c2c4 c7c6 c4d5 c6d5 b1c3 g8f6 > g1f3:59 c1f4:33 e2e3:8
+d2d4 d7d5 c2c4 c7c6 g1f3 > g8f6:68 e7e6:20 d5c4:12
+d2d4 d7d5 c2c4 c7c6 g1f3 d5c4 > e2e3:42 a2a4:30 b1c3:28
+d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 > b1c3:61 e2e3:22 c4d5:17
+d2d4 d7d5 c2c4 d5c4 > e2e4:50 g1f3:38 e2e3:12
+d2d4 d7d5 c2c4 d5c4 e2e3 > e7e6:35 a7a6:35 g8f6:29
+d2d4 d7d5 c2c4 d5c4 e2e4 > e7e5:72 b7b5:20 e7e6:8
+d2d4 d7d5 c2c4 d5c4 e2e4 b7b5 > a2a4:100
+d2d4 d7d5 c2c4 d5c4 e2e4 c7c5 > d4d5:77 g1f3:23
+d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 > g1f3:100
+d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3 > e5d4:79 f8b4:16 g8f6:5
+d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3 e5d4 > f1c4:100
+d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3 e5d4 f1c4 > b8c6:85 f8b4:15
+d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3 e5d4 f1c4 b8c6 > e1g1:100
+d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3 e5d4 f1c4 b8c6 e1g1 > c8e6:100
+d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3 e5d4 f1c4 b8c6 e1g1 c8e6 > c4b5:35 c4e6:35 b1d2:29
+d2d4 d7d5 c2c4 d5c4 e2e4 e7e6 > f1c4:70 b1c3:30
+d2d4 d7d5 c2c4 d5c4 g1f3 > g8f6:62 e7e6:21 a7a6:18
+d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 > e2e3:76 b1c3:14 d1a4:10
+d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 > e7e6:49 c7c5:26 a7a6:25
+d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 > f1c4:72 b1c3:15 h2h3:13
+d2d4 d7d5 c2c4 e7e5 > d4e5:100
+d2d4 d7d5 c2c4 e7e5 d4e5 d5d4 > g1f3:73 b1d2:17 g2g3:10
+d2d4 d7d5 c2c4 e7e5 d4e5 d5d4 g1f3 b8c6 > a2a3:57 b1d2:43
+d2d4 d7d5 c2c4 e7e5 d4e5 g8e7 > c4d5:34 b1c3:34 f2f4:32
+d2d4 d7d5 c2c4 e7e6 > b1c3:55 g1f3:31 c4d5:14
+d2d4 d7d5 c2c4 e7e6 b1c3 c7c5 > c4d5:100
+d2d4 d7d5 c2c4 e7e6 b1c3 c7c5 c4d5 e6d5 > g1f3:100
+d2d4 d7d5 c2c4 e7e6 b1c3 c7c5 c4d5 e6d5 g1f3 b8c6 > g2g3:62 d4c5:31 a2a3:7
+d2d4 d7d5 c2c4 e7e6 b1c3 f8b4 > g1f3:35 c1d2:33 c4d5:33
+d2d4 d7d5 c2c4 e7e6 b1c3 f8e7 > c4d5:41 g1f3:31 c1f4:28
+d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 > c4d5:52 c1g5:27 g1f3:21
+d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c4d5 e6d5 > c1g5:73 c1f4:18 a2a3:9
+d2d4 d7d5 c2c4 e7e6 c4d5 > e6d5:70 f8b4:30
+d2d4 d7d5 c2c4 e7e6 g1f3 > g8f6:39 d5c4:32 c7c6:30
+d2d4 d7d5 e2e4 > d5e4:100
+d2d4 d7d5 e2e4 d5e4 b1c3 > g8f6:100
+d2d4 d7d5 g1f3 > g8f6:63 e7e6:20 c7c6:17
+d2d4 d7d5 g1f3 c7c5 > c2c4:63 e2e3:19 d4c5:18
+d2d4 d7d5 g1f3 c7c5 c2c4 c5d4 > c4d5:63 d1d4:23 g2g3:14
+d2d4 d7d5 g1f3 c7c5 c2c4 d5c4 > d4d5:52 e2e4:33 b1c3:16
+d2d4 d7d5 g1f3 c7c5 c2c4 e7e6 > c4d5:64 d4c5:24 e2e3:12
+d2d4 d7d5 g1f3 c7c6 > c1f4:55 c2c4:33 h2h3:12
+d2d4 d7d5 g1f3 c7c6 c1f4 > d8b6:38 c8f5:35 g8f6:27
+d2d4 d7d5 g1f3 c7c6 c1f4 c8f5 > c2c4:55 e2e3:23 b1d2:22
+d2d4 d7d5 g1f3 c7c6 c1f4 d8b6 > c2c4:50 b1d2:26 d1c1:24
+d2d4 d7d5 g1f3 c7c6 c1f4 e7e6 > e2e3:38 b1d2:35 c2c3:27
+d2d4 d7d5 g1f3 c7c6 c1f4 g8f6 > e2e3:70 b1d2:30
+d2d4 d7d5 g1f3 e7e6 > c2c4:58 c1f4:21 g2g3:21
+d2d4 d7d5 g1f3 e7e6 c1f4 > c7c5:41 g8f6:33 f8d6:26
+d2d4 d7d5 g1f3 e7e6 c2c4 b8d7 > g2g3:52 b1c3:30 c4d5:18
+d2d4 d7d5 g1f3 e7e6 c2c4 c7c6 > e2e3:35 b2b3:35 g2g3:29
+d2d4 d7d5 g1f3 e7e6 c2c4 d5c4 > d1a4:51 e2e3:32 g2g3:17
+d2d4 d7d5 g1f3 e7e6 g2g3 > c7c5:45 b7b6:32 f8e7:23
+d2d4 d7d5 g1f3 g8f6 > e2e3:54 c1f4:24 c2c4:22
+d2d4 d7d5 g1f3 g8f6 c1f4 > c7c5:43 e7e6:31 g7g6:25
+d2d4 d7d5 g1f3 g8f6 c1f4 c7c5 > e2e3:54 c2c3:26 d4c5:20
+d2d4 d7d5 g1f3 g8f6 c1f4 c8f5 > c2c4:33 b1d2:33 e2e3:33
+d2d4 d7d5 g1f3 g8f6 c1f4 e7e6 > b1d2:33 e2e3:33 c2c3:33
+d2d4 d7d5 g1f3 g8f6 c1f4 g7g6 > e2e3:35 b1d2:35 c2c3:29
+d2d4 d7d5 g1f3 g8f6 c2c4 > e7e6:65 c7c6:22 d5c4:13
+d2d4 d7d5 g1f3 g8f6 c2c4 c7c5 > c4d5:78 d4c5:22
+d2d4 d7d5 g1f3 g8f6 c2c4 e7e6 > g2g3:60 e2e3:21 b1c3:19
+d2d4 d7d5 g1f3 g8f6 e2e3 > e7e6:58 c7c5:22 b7b6:19
+d2d4 d7d5 g1f3 g8f6 e2e3 a7a6 > a2a3:46 c2c4:27 f1e2:27
+d2d4 d7d5 g1f3 g8f6 e2e3 b7b6 > f1b5:39 b1d2:34 b2b3:28
+d2d4 d7d5 g1f3 g8f6 e2e3 c7c5 > c2c4:44 f1e2:29 f1b5:27
+d2d4 d7d5 g1f3 g8f6 e2e3 e7e6 > f1d3:64 b1d2:20 b2b3:15
+d2d4 d7d5 g1f3 g8f6 e2e3 e7e6 f1d3 > c7c5:68 b7b6:16 b8d7:16
+d2d4 d7d5 g1f3 g8f6 e2e3 e7e6 f1d3 c7c5 > c2c3:46 b2b3:34 c2c4:20
+d2d4 d7d5 g1f3 g8f6 g2g3 > c8f5:53 c7c5:26 c7c6:21
+d2d4 e7e5 > d4e5:100
+d2d4 e7e5 d4e5 b8c6 > g1f3:100
+d2d4 e7e5 d4e5 b8c6 g1f3 d7d5 > c1f4:83 b1c3:17
+d2d4 e7e5 d4e5 b8c6 g1f3 d7d6 > c1g5:100
+d2d4 e7e5 d4e5 b8c6 g1f3 d8e7 > c1f4:55 c1g5:31 b1c3:13
+d2d4 e7e5 d4e5 d7d5 > e2e4:100
+d2d4 e7e5 d4e5 f7f6 > e2e4:58 g1f3:42
+d2d4 e7e5 d4e5 h7h6 > c1f4:36 b1c3:32 e2e4:32
+d2d4 e7e6 > b1c3:43 e2e4:43 c2c4:13
+d2d4 e7e6 b1c3 > d7d5:47 g8f6:27 a7a6:26
+d2d4 e7e6 b1c3 a7a6 > g1f3:44 e2e4:41 h2h4:15
+d2d4 e7e6 b1c3 d7d5 > e2e4:100
+d2d4 e7e6 b1c3 f8e7 > e2e4:73 c1f4:27
+d2d4 e7e6 b1c3 g8f6 > e2e4:100
+d2d4 f7f5 > g2g3:56 c1g5:26 c2c4:18
+d2d4 f7f5 c1g5 d7d6 > b1c3:38 e2e3:33 e2e4:29
+d2d4 f7f5 c1g5 g7g6 > b1c3:36 e2e3:33 g1f3:31
+d2d4 f7f5 c1g5 g8f6 > g5f6:100
+d2d4 f7f5 c1g5 g8f6 g5f6 e7f6 > e2e3:76 c2c4:24
+d2d4 f7f5 c1g5 g8f6 g5f6 e7f6 e2e3 d7d5 > c2c4:83 f1d3:17
+d2d4 f7f5 c1g5 h7h6 > g5h4:82 g5d2:18
+d2d4 f7f5 c1g5 h7h6 g5h4 d7d6 > e2e4:78 e2e3:22
+d2d4 f7f5 c1g5 h7h6 g5h4 g7g5 > e2e3:53 h4g3:47
+d2d4 f7f5 c2c4 a7a5 > c1f4:47 b1c3:34 g1f3:19
+d2d4 f7f5 c2c4 d7d6 > b1c3:39 g1f3:34 c1f4:28
+d2d4 f7f5 c2c4 e7e6 > e2e3:39 b1c3:32 g2g3:30
+d2d4 f7f5 c2c4 g8f6 > g2g3:37 g1f3:32 b1c3:30
+d2d4 f7f5 g2g3 c7c6 > f1g2:38 g1f3:33 g1h3:29
+d2d4 f7f5 g2g3 d7d5 > c2c4:38 g1f3:38 c1f4:24
+d2d4 f7f5 g2g3 e7e6 > c2c4:45 g1f3:30 f1g2:25
+d2d4 f7f5 g2g3 g8f6 > f1g2:44 c2c4:28 g1f3:28
+d2d4 f7f5 g2g3 g8f6 c2c4 c7c6 > f1g2:38 b1c3:31 g1f3:31
+d2d4 f7f5 g2g3 g8f6 c2c4 d7d6 > g1f3:66 b1c3:34
+d2d4 f7f5 g2g3 g8f6 c2c4 e7e6 > g1f3:49 f1g2:31 g1h3:21
+d2d4 f7f5 g2g3 g8f6 c2c4 g7g6 > g1f3:39 f1g2:30 b1c3:30
+d2d4 f7f5 g2g3 g8f6 f1g2 d7d5 > c1f4:41 c2c4:29 g1f3:29
+d2d4 f7f5 g2g3 g8f6 f1g2 d7d6 > g1f3:58 b2b3:24 b1c3:17
+d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 > g1f3:54 g1h3:29 c2c4:18
+d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 g1f3 d7d5 > e1g1:48 c1f4:29 c2c4:22
+d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 > g1f3:62 c2c4:19 a2a4:18
+d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 > e1g1:60 c2c4:20 b2b3:20
+d2d4 f7f5 g2g3 g8f6 g1f3 a7a5 > f1g2:46 c2c4:40 c1f4:15
+d2d4 f7f5 g2g3 g8f6 g1f3 c7c6 > c2c4:43 f1g2:31 b1d2:27
+d2d4 f7f5 g2g3 g8f6 g1f3 e7e6 > f1g2:42 c2c4:35 c1f4:23
+d2d4 f7f5 g2g3 g8f6 g1f3 f6e4 > c2c4:38 h2h4:33 f1g2:29
+d2d4 g8f6 > c2c4:40 g1f3:38 c1f4:22
+d2d4 g8f6 c1f4 > g7g6:45 e7e6:29 d7d5:26
+d2d4 g8f6 c1f4 a7a6 > g1f3:36 c2c4:34 e2e3:30
+d2d4 g8f6 c1f4 e7e6 > e2e3:39 g1f3:30 c2c3:30
+d2d4 g8f6 c1f4 e7e6 c2c3 > d7d5:38 c7c5:35 f6h5:27
+d2d4 g8f6 c1f4 e7e6 e2e3 > c7c5:40 d7d5:37 a7a6:23
+d2d4 g8f6 c1f4 g7g6 > e2e3:57 c2c4:23 c2c3:19
+d2d4 g8f6 c1f4 g7g6 e2e3 > f8g7:68 d7d6:20 c7c5:12
+d2d4 g8f6 c1f4 g7g6 e2e3 c7c5 > f1e2:44 g1f3:34 c2c3:23
+d2d4 g8f6 c1f4 g7g6 e2e3 d7d6 > h2h3:43 g1f3:31 c2c3:25
+d2d4 g8f6 c1f4 g7g6 e2e3 f8g7 > g1f3:62 f1e2:22 c2c3:16
+d2d4 g8f6 c1f4 g7g6 e2e3 f8g7 g1f3 > e8g8:66 c7c5:19 d7d6:15
+d2d4 g8f6 c1f4 g7g6 e2e3 f8g7 g1f3 e8g8 > f1e2:59 b1c3:21 c2c3:20
+d2d4 g8f6 c1g5 > e7e6:42 d7d5:38 g7g6:20
+d2d4 g8f6 c1g5 d7d5 b1d2 > c7c5:47 h7h6:29 c8f5:24
+d2d4 g8f6 c1g5 e7e6 e2e4 > h7h6:93 c7c5:7
+d2d4 g8f6 c1g5 e7e6 e2e4 h7h6 g5f6 > d8f6:100
+d2d4 g8f6 c2c4 > e7e6:49 g7g6:35 c7c6:15
+d2d4 g8f6 c2c4 b8c6 > g1f3:36 b1c3:33 d4d5:31
+d2d4 g8f6 c2c4 c7c5 > d4d5:100
+d2d4 g8f6 c2c4 c7c5 d4d5 b7b5 > c4b5:72 b1d2:17 g1f3:11
+d2d4 g8f6 c2c4 c7c5 d4d5 b7b5 c4b5 a7a6 > b5a6:58 e2e3:27 b5b6:16
+d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 > b1c3:73 g1f3:17 c1f4:10
+d2d4 g8f6 c2c4 c7c6 > b1c3:34 g1f3:34 e2e3:32
+d2d4 g8f6 c2c4 c7c6 b1c3 d7d5 > g1f3:48 e2e3:28 c4d5:23
+d2d4 g8f6 c2c4 e7e5 > d4e5:100
+d2d4 g8f6 c2c4 e7e5 d4e5 f6g4 > b1c3:38 g1f3:32 e2e4:29
+d2d4 g8f6 c2c4 e7e5 d4e5 f6g4 g1f3 f8c5 > e2e3:100
+d2d4 g8f6 c2c4 e7e5 d4e5 f6g4 g1f3 f8c5 e2e3 b8c6 > b1c3:40 a2a3:35 f1e2:25
+d2d4 g8f6 c2c4 e7e6 > g2g3:39 g1f3:39 b1c3:22
+d2d4 g8f6 c2c4 e7e6 b1c3 > f8b4:85 d7d5:15
+d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 > e2e3:45 d1c2:39 g1f3:16
+d2d4 g8f6 c2c4 e7e6 g1f3 > b7b6:43 f8b4:33 d7d5:24
+d2d4 g8f6 c2c4 e7e6 g2g3 > d7d5:58 b8c6:24 f8b4:18
+d2d4 g8f6 c2c4 e7e6 g2g3 b8c6 > g1f3:37 f1g2:37 b1c3:25
+d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 > f1g2:79 g1f3:21
+d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 f1g2 > f8e7:69 f8b4:19 b8c6:13
+d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 f1g2 f8e7 > g1f3:73 b1c3:17 d1c2:10
+d2d4 g8f6 c2c4 e7e6 g2g3 f8b4 > c1d2:53 b1d2:31 b1c3:16
+d2d4 g8f6 c2c4 g7g6 > b1c3:58 g1f3:21 h2h3:21
+d2d4 g8f6 c2c4 g7g6 b1c3 > d7d5:76 f8g7:24
+d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 > c4d5:47 g1f3:44 c1g5:10
+d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 > f6d5:100
+d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 > e2e4:65 g1f3:27 c1d2:8
+d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 > b2c3:100
+d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 g1f3 f8g7 > d1b3:73 c4d5:17 h2h3:10
+d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 > e2e4:91 g1f3:9
+d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 > g1f3:44 h2h3:41 f1e2:16
+d2d4 g8f6 c2c4 g7g6 g1f3 > f8g7:48 d7d6:27 c7c6:25
+d2d4 g8f6 c2c4 g7g6 h2h3 > d7d5:56 f8g7:25 c7c5:18
+d2d4 g8f6 c2c4 g7g6 h2h3 d7d5 > g1f3:55 c4d5:34 b1c3:11
+d2d4 g8f6 g1f3 > e7e6:62 d7d5:21 c7c6:18
+d2d4 g8f6 g1f3 c7c6 > c2c4:36 c1f4:32 e2e3:32
+d2d4 g8f6 g1f3 e7e6 > c1g5:47 g2g3:27 c2c4:27
+d2d4 g8f6 g1f3 e7e6 c1f4 > d7d5:39 c7c5:39 b7b6:23
+d2d4 g8f6 g1f3 e7e6 c1g5 > c7c5:50 h7h6:31 d7d5:19
+d2d4 g8f6 g1f3 e7e6 c1g5 c7c5 > e2e3:53 b1c3:25 c2c3:22
+d2d4 g8f6 g1f3 e7e6 c1g5 c7c5 e2e3 > f8e7:54 h7h6:24 d7d5:22
+d2d4 g8f6 g1f3 e7e6 c1g5 c7c5 e2e3 f8e7 > b1d2:50 d4c5:25 c2c3:25
+d2d4 g8f6 g1f3 e7e6 c1g5 d7d5 > e2e3:47 b1d2:34 c2c3:20
+d2d4 g8f6 g1f3 e7e6 c1g5 d7d6 > g5h4:37 b1c3:35 h2h3:28
+d2d4 g8f6 g1f3 e7e6 c1g5 h7h6 > g5h4:47 g5f4:27 g5f6:26
+d2d4 g8f6 g1f3 e7e6 c2c4 b7b6 > g2g3:85 b1c3:9 a2a3:5
+d2d4 g8f6 g1f3 e7e6 c2c4 b7b6 g2g3 c8a6 > b2b3:56 d1c2:36 d1a4:8
+d2d4 g8f6 g1f3 e7e6 c2c4 f8b4 > c1d2:68 b1d2:23 b1c3:10
+d2d4 g8f6 g1f3 e7e6 e2e3 > f8e7:38 d7d5:35 b7b6:27
+d2d4 g8f6 g1f3 e7e6 g2g3 > b7b5:48 c7c5:28 d7d5:23
+d2d4 g8f6 g1f3 e7e6 g2g3 b7b5 > f1g2:48 c1g5:32 c2c3:19
+d2d4 g8f6 g1f3 e7e6 g2g3 c7c5 > f1g2:43 c2c4:40 c2c3:17
+d2d4 g8f6 g1f3 e7e6 g2g3 d7d5 > c2c4:52 f1g2:48
+d2d4 g8f6 g1f3 e7e6 g2g3 f8e7 > f1g2:53 c2c4:47
+d2d4 g8f6 g1f3 g7g6 > c2c4:47 h2h3:36 g2g3:16
+d2d4 g8f6 g1f3 g7g6 c2c4 f8g7 > b1c3:46 e2e3:29 h2h3:25
+e2e3 > d7d5:49 g8f6:18 e7e6:18 b7b6:15
+e2e3 b7b6 c2c4 > g8f6:42 e7e6:35 c8b7:23
+e2e3 b7b6 d2d4 > d7d5:46 g8f6:27 c8b7:27
+e2e3 b7b6 f1e2 > e7e6:33 g8f6:33 d7d5:33
+e2e3 b7b6 g1f3 > e7e6:36 g8f6:32 c8b7:32
+e2e3 d7d5 a2a3 > e7e5:64 c7c5:24 c7c6:12
+e2e3 d7d5 a2a3 e7e5 c2c4 > d5d4:66 g8e7:17 c7c6:16
+e2e3 d7d5 a2a3 e7e5 d2d4 > b8c6:47 b8d7:32 e5e4:21
+e2e3 d7d5 c2c4 > e7e6:65 g8f6:21 c7c6:14
+e2e3 d7d5 c2c4 e7e6 a2a3 > b8d7:39 f8e7:34 g8f6:28
+e2e3 d7d5 c2c4 e7e6 d2d4 > b7b6:35 g8f6:33 f8e7:33
+e2e3 d7d5 c2c4 e7e6 g1f3 > g8f6:39 f8e7:34 b7b6:28
+e2e3 d7d5 d2d4 > e7e6:35 b7b6:35 g8f6:29
+e2e3 d7d5 g1f3 > g8f6:62 b7b6:19 e7e6:19
+e2e3 d7d5 g1f3 b7b6 b2b3 > g8f6:36 e7e6:33 c8b7:31
+e2e3 d7d5 g1f3 b7b6 c2c4 > e7e6:83 c7c6:17
+e2e3 d7d5 g1f3 b7b6 d2d4 > e7e6:40 g8f6:35 c8b7:25
+e2e3 d7d5 g1f3 b7b6 f3e5 > c8b7:63 a7a6:23 c7c6:14
+e2e3 d7d5 g1f3 e7e6 b2b3 > f8e7:35 c7c5:35 f8d6:30
+e2e3 d7d5 g1f3 e7e6 d2d4 > f8e7:37 g8f6:35 c7c5:28
+e2e3 d7d5 g1f3 e7e6 f1e2 > f8d6:38 g8f6:35 b8d7:27
+e2e3 d7d5 g1f3 g8f6 b2b3 > c8f5:41 c7c6:29 c7c5:29
+e2e3 d7d5 g1f3 g8f6 c2c4 > e7e6:57 c7c5:26 c7c6:17
+e2e3 d7d5 g1f3 g8f6 f1e2 > b7b6:41 e7e6:36 b8d7:23
+e2e3 e7e6 b2b3 > g8f6:33 f8e7:33 c7c5:33
+e2e3 e7e6 c2c4 > d7d5:36 g8f6:34 b7b6:30
+e2e3 e7e6 d2d4 > d7d5:36 f8e7:33 g8f6:31
+e2e3 e7e6 g1f3 > f8e7:36 g8f6:33 d7d5:31
+e2e3 g8f6 c2c4 > e7e5:55 e7e6:30 g7g6:15
+e2e3 g8f6 d2d4 > e7e6:38 d7d5:33 b7b6:29
+e2e3 g8f6 h2h3 > b7b6:37 d7d5:35 e7e6:28
+e2e4 > c7c6:27 e7e6:27 c7c5:27 e7e5:19
+e2e4 b7b6 > d2d4:83 b1c3:8 g1f3:8
+e2e4 b7b6 d2d4 a7a6 > f1d3:55 c2c4:26 b1c3:19
+e2e4 b7b6 d2d4 c8b7 > f1d3:90 b1c3:10
+e2e4 b7b6 d2d4 c8b7 f1d3 d7d5 > e4d5:68 e4e5:32
+e2e4 b7b6 d2d4 c8b7 f1d3 d7d6 > f2f4:52 g1f3:27 b1c3:21
+e2e4 b7b6 d2d4 c8b7 f1d3 e7e6 > g1f3:92 b1c3:8
+e2e4 b7b6 d2d4 c8b7 f1d3 e7e6 g1f3 c7c5 > c2c3:74 d4d5:26
+e2e4 b7b6 d2d4 d7d6 > c1e3:41 b1c3:36 f2f4:24
+e2e4 b7b6 d2d4 e7e6 > g1f3:48 f1d3:28 c2c3:24
+e2e4 b8c6 > d2d4:100
+e2e4 b8c6 d2d4 d7d5 > e4e5:100
+e2e4 b8c6 d2d4 d7d5 e4e5 a7a6 > c2c3:49 f1e2:27 c1e3:24
+e2e4 b8c6 d2d4 d7d5 e4e5 c8e6 > g1f3:52 c2c3:25 f1e2:23
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 > c2c3:40 f1e2:35 f2f4:25
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 c2c3 a7a6 > b1d2:42 c1e3:30 g1f3:28
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 c2c3 d8d7 > f1e2:40 b1d2:33 g1f3:27
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 c2c3 e7e6 > f1e2:65 b1d2:19 f2f4:16
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 c2c3 f7f6 > f2f4:58 g1f3:26 f1b5:15
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 f1e2 a7a6 > c2c3:84 h2h4:16
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 f1e2 e7e6 > c2c3:62 g1f3:21 h2h4:17
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 f1e2 f7f6 > f2f4:100
+e2e4 b8c6 d2d4 d7d5 e4e5 c8f5 f2f4 e7e6 > c2c3:77 a2a3:23
+e2e4 b8c6 d2d4 d7d5 e4e5 f7f6 > f2f4:66 f1b5:19 g1f3:15
+e2e4 b8c6 d2d4 d7d5 e4e5 f7f6 f2f4 c8f5 > g1f3:43 f1e2:29 c2c3:29
+e2e4 b8c6 d2d4 d7d6 > d4d5:63 c2c4:20 g1f3:17
+e2e4 b8c6 d2d4 d7d6 d4d5 c6b8 > c2c4:48 b1c3:26 c1e3:26
+e2e4 b8c6 d2d4 d7d6 d4d5 c6e5 > f2f4:51 c2c4:24 b1c3:24
+e2e4 b8c6 d2d4 e7e5 > d4d5:69 d4e5:31
+e2e4 b8c6 d2d4 e7e5 d4d5 c6b8 > g1f3:54 b1c3:23 c1e3:23
+e2e4 b8c6 d2d4 e7e5 d4d5 c6e7 > h2h4:45 g1f3:42 b1c3:13
+e2e4 b8c6 d2d4 e7e6 > g1f3:42 c2c3:37 d4d5:21
+e2e4 c7c5 > g1f3:56 b1c3:33 c2c3:11
+e2e4 c7c5 b1c3 > b8c6:82 d7d6:9 a7a6:9
+e2e4 c7c5 b1c3 a7a6 > g1e2:34 g1f3:34 g2g3:32
+e2e4 c7c5 b1c3 b8c6 > g1f3:49 g1e2:31 f1b5:19
+e2e4 c7c5 b1c3 b8c6 f1b5 > c6d4:60 d8c7:22 e7e6:18
+e2e4 c7c5 b1c3 b8c6 f2f4 > g7g6:68 e7e6:16 g8h6:16
+e2e4 c7c5 b1c3 b8c6 g1e2 > g7g6:45 c6d4:35 g8f6:20
+e2e4 c7c5 b1c3 b8c6 g1f3 > e7e5:39 e7e6:34 g7g6:28
+e2e4 c7c5 b1c3 b8c6 g1f3 e7e5 > f1c4:44 c3d5:34 f1b5:23
+e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 > d2d4:100
+e2e4 c7c5 b1c3 b8c6 g1f3 g7g6 > d2d4:78 f1b5:22
+e2e4 c7c5 b1c3 b8c6 g2g3 > g7g6:67 d7d6:18 g8f6:14
+e2e4 c7c5 b1c3 d7d6 > g1e2:43 g1f3:33 a2a4:24
+e2e4 c7c5 c2c3 > g8f6:62 d7d5:28 b8c6:10
+e2e4 c7c5 c2c3 d7d5 > e4d5:100
+e2e4 c7c5 c2c3 d7d5 e4d5 > d8d5:89 g8f6:11
+e2e4 c7c5 c2c3 d7d5 e4d5 d8d5 > d2d4:59 g1f3:24 b1a3:17
+e2e4 c7c5 c2c3 g8f6 > e4e5:82 d2d3:12 d1c2:6
+e2e4 c7c5 c2c3 g8f6 e4e5 > f6d5:100
+e2e4 c7c5 c2c3 g8f6 e4e5 f6d5 > d2d4:70 f1c4:17 g1f3:14
+e2e4 c7c5 c2c3 g8f6 e4e5 f6d5 d2d4 > c5d4:86 d7d6:14
+e2e4 c7c5 d2d4 > c5d4:100
+e2e4 c7c5 d2d4 c5d4 c2c3 > d4c3:92 e7e5:8
+e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 > b8c6:59 d7d6:21 e7e6:20
+e2e4 c7c5 d2d4 c5d4 d1d4 > b8c6:35 d7d6:33 e7e6:33
+e2e4 c7c5 d2d4 c5d4 g1f3 > e7e5:57 a7a6:26 b8c6:17
+e2e4 c7c5 g1e2 > g8f6:65 b8c6:19 d7d5:16
+e2e4 c7c5 g1f3 > b8c6:49 d7d6:27 e7e6:24
+e2e4 c7c5 g1f3 b8c6 > f1b5:74 d2d4:20 c2c3:7
+e2e4 c7c5 g1f3 b8c6 d2d4 > c5d4:100
+e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 > f3d4:100
+e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 > g8f6:79 e7e6:12 e7e5:10
+e2e4 c7c5 g1f3 b8c6 f1b5 > g7g6:59 e7e6:27 d7d6:14
+e2e4 c7c5 g1f3 b8c6 f1b5 d7d6 > e1g1:100
+e2e4 c7c5 g1f3 b8c6 f1b5 e7e6 > b5c6:62 e1g1:23 b5a4:15
+e2e4 c7c5 g1f3 b8c6 f1b5 g7g6 > b5c6:68 e1g1:17 d2d3:14
+e2e4 c7c5 g1f3 b8c6 f1b5 g7g6 b5c6 > d7c6:61 b7c6:39
+e2e4 c7c5 g1f3 b8c6 f1b5 g7g6 b5c6 d7c6 > d2d3:59 e1g1:21 h2h3:20
+e2e4 c7c5 g1f3 b8c6 f1b5 g8f6 > b1c3:46 b5c6:31 e4e5:22
+e2e4 c7c5 g1f3 d7d6 > d2d4:67 f1b5:26 f1c4:7
+e2e4 c7c5 g1f3 d7d6 d2d4 > c5d4:80 g8f6:20
+e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 > f3d4:80 f1c4:13 d1d4:7
+e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 > b1c3:100
+e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 > c1e3:44 f1e2:39 h2h3:17
+e2e4 c7c5 g1f3 d7d6 d2d4 g8f6 > b1c3:56 d4c5:25 f1b5:19
+e2e4 c7c5 g1f3 d7d6 f1b5 > c8d7:85 b8d7:15
+e2e4 c7c5 g1f3 d7d6 f1b5 c8d7 > b5d7:67 c2c4:17 b5e2:16
+e2e4 c7c5 g1f3 e7e6 > d2d4:77 b1c3:15 c2c3:8
+e2e4 c7c5 g1f3 e7e6 d2d4 > c5d4:100
+e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 > f3d4:100
+e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 > b8c6:50 a7a6:41 g8f6:9
+e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 a7a6 > f1d3:56 c2c4:26 b1c3:18
+e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 b8c6 > b1c3:72 f1e2:16 d4b5:12
+e2e4 c7c5 g1f3 g7g6 > d2d4:46 c2c3:38 b1c3:16
+e2e4 c7c6 > d2d4:65 b1c3:19 g1f3:17
+e2e4 c7c6 b1c3 > d7d5:100
+e2e4 c7c6 b1c3 a7a6 > d2d4:55 g1f3:28 g1e2:17
+e2e4 c7c6 b1c3 d7d5 > g1f3:44 d2d4:44 e4d5:12
+e2e4 c7c6 b1c3 d7d5 d1f3 > e7e5:47 d5d4:30 d5e4:23
+e2e4 c7c6 b1c3 d7d5 e4d5 > c6d5:100
+e2e4 c7c6 b1c3 d7d5 g1f3 > c8g4:72 d5e4:28
+e2e4 c7c6 b1c3 d7d6 > g1f3:42 d2d4:40 a2a4:18
+e2e4 c7c6 b1c3 h7h6 > d2d4:43 g1f3:35 f2f3:22
+e2e4 c7c6 c2c3 > d7d5:45 e7e5:34 g8f6:21
+e2e4 c7c6 d2d4 > d7d5:100
+e2e4 c7c6 d2d4 a7a6 > b1d2:36 c2c3:36 c2c4:28
+e2e4 c7c6 d2d4 d7d5 > e4e5:53 b1c3:31 e4d5:16
+e2e4 c7c6 d2d4 d7d5 b1c3 > d5e4:100
+e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 > c3e4:94 g1e2:6
+e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 > g8f6:60 c8f5:35 b8d7:6
+e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 > e4g3:93 d1f3:7
+e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 > f5g6:100
+e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6 > h2h4:66 g1f3:21 c1e3:13
+e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 g8f6 > e4f6:78 d1d3:15 e4c3:7
+e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 g8f6 e4f6 > e7f6:100
+e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 g8f6 e4f6 e7f6 > c2c3:65 f1c4:19 h2h3:17
+e2e4 c7c6 d2d4 d7d5 b1d2 > d5e4:100
+e2e4 c7c6 d2d4 d7d5 e4d5 > c6d5:100
+e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 > f1d3:57 c2c4:26 c2c3:17
+e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4 > g8f6:77 g7g6:12 e7e6:11
+e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 f1d3 > b8c6:72 g8f6:20 e7e6:8
+e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 f1d3 b8c6 > c2c3:82 g1e2:9 g1f3:9
+e2e4 c7c6 d2d4 d7d5 e4e5 > c8f5:93 c6c5:7
+e2e4 c7c6 d2d4 d7d5 e4e5 a7a6 > f1d3:50 b1d2:27 c2c4:22
+e2e4 c7c6 d2d4 d7d5 e4e5 c6c5 > g1f3:58 d4c5:21 c2c3:21
+e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 > g1f3:47 f1e2:30 h2h4:23
+e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 f1e2 > e7e6:59 b8d7:25 a7a6:16
+e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 g1f3 > e7e6:93 a7a6:7
+e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 g1f3 e7e6 > f1e2:68 c2c3:16 b1d2:16
+e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 g1f3 e7e6 f1e2 > c6c5:76 b8d7:12 h7h6:11
+e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 g1f3 e7e6 f1e2 c6c5 > c1e3:53 c2c3:26 e1g1:21
+e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 h2h4 > h7h5:73 h7h6:17 a7a6:10
+e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 h2h4 h7h5 > f1d3:47 c2c4:39 b1c3:14
+e2e4 c7c6 d2d4 d7d5 e4e5 e7e6 > g1f3:35 c2c3:33 f1d3:33
+e2e4 c7c6 d2d4 g7g6 > g1f3:39 c2c4:37 f1d3:24
+e2e4 c7c6 g1f3 > d7d5:100
+e2e4 c7c6 g1f3 d7d5 > b1c3:43 e4e5:33 d2d3:25
+e2e4 c7c6 g1f3 d7d5 d2d3 > g7g6:36 d5e4:33 e7e6:31
+e2e4 c7c6 g1f3 d7d5 e4d5 > c6d5:100
+e2e4 c7c6 g1f3 d7d5 e4e5 > c8f5:51 c8g4:37 a7a6:12
+e2e4 c7c6 g1f3 d7d6 > d2d4:50 c2c4:34 b1c3:16
+e2e4 c7c6 g1f3 d8a5 > c2c3:100
+e2e4 c7c6 g1f3 g7g6 > d2d4:61 c2c3:21 h2h3:18
+e2e4 d7d5 > e4d5:100
+e2e4 d7d5 e4d5 c7c6 > d5c6:100
+e2e4 d7d5 e4d5 c7c6 d5c6 b8c6 > b1c3:46 g1f3:29 f1c4:25
+e2e4 d7d5 e4d5 d8d5 > b1c3:100
+e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 > d2d4:85 g1f3:15
+e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 > g1f3:80 c1d2:14 a2a3:7
+e2e4 d7d5 e4d5 d8d5 b1c3 d5d6 > d2d4:75 g1f3:25
+e2e4 d7d5 e4d5 d8d5 b1c3 d5d6 d2d4 g8f6 > g1f3:74 c1e3:15 h2h3:11
+e2e4 d7d5 e4d5 d8d5 b1c3 d5d8 > d2d4:61 g1f3:39
+e2e4 d7d5 e4d5 g7g6 > f1b5:58 d2d4:21 g1f3:20
+e2e4 d7d5 e4d5 g8f6 > d2d4:74 f1e2:14 g1f3:12
+e2e4 d7d5 e4d5 g8f6 d2d4 c8g4 > f2f3:81 f1b5:12 g1e2:7
+e2e4 d7d5 e4d5 g8f6 d2d4 f6d5 > g1f3:68 c2c4:23 f1e2:10
+e2e4 d7d6 > d2d4:91 g1f3:9
+e2e4 d7d6 d2d4 c7c6 > g1f3:58 f1d3:23 c2c3:20
+e2e4 d7d6 d2d4 e7e5 > g1f3:38 b1c3:36 d4e5:26
+e2e4 d7d6 d2d4 g7g6 > b1c3:63 c1e3:37
+e2e4 d7d6 d2d4 g8f6 > b1c3:94 b1d2:6
+e2e4 d7d6 d2d4 g8f6 b1c3 b8d7 > f2f4:55 g2g4:30 h2h3:15
+e2e4 d7d6 d2d4 g8f6 b1c3 e7e5 > g1f3:80 d4e5:12 g1e2:8
+e2e4 d7d6 d2d4 g8f6 b1c3 e7e5 g1f3 b8d7 > f1c4:60 a2a4:20 h2h3:20
+e2e4 d7d6 d2d4 g8f6 b1c3 e7e5 g1f3 b8d7 f1c4 f8e7 > h2h3:36 e1g1:32 a2a4:32
+e2e4 d7d6 d2d4 g8f6 b1c3 e7e6 > c1e3:51 f2f4:28 g1f3:21
+e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 > c1e3:57 f2f4:29 g1f3:14
+e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 c1e3 c7c6 > d1d2:70 h2h3:17 g1f3:14
+e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 > g1f3:79 c1e3:13 f1d3:8
+e2e4 e7e5 > g1f3:81 b1c3:19
+e2e4 e7e5 b1c3 > g8f6:70 b8c6:23 f8c5:7
+e2e4 e7e5 b1c3 b8c6 > h2h3:50 g1f3:31 g1e2:18
+e2e4 e7e5 b1c3 g8f6 > f1c4:63 g1f3:21 a2a3:16
+e2e4 e7e5 b1c3 g8f6 f1c4 > f6e4:37 b8c6:34 f8c5:29
+e2e4 e7e5 b1c3 g8f6 f1c4 f6e4 > d1h5:87 d1e2:13
+e2e4 e7e5 b1c3 g8f6 f1c4 f6e4 d1h5 e4d6 > c4b3:72 h5e5:28
+e2e4 e7e5 d1h5 > b8c6:67 d7d6:18 g8f6:15
+e2e4 e7e5 d1h5 b8c6 f1c4 > g7g6:91 d8e7:9
+e2e4 e7e5 d2d4 > e5d4:100
+e2e4 e7e5 d2d4 e5d4 c2c3 > d8e7:53 d4c3:47
+e2e4 e7e5 d2d4 e5d4 d1d4 > b8c6:86 g8f6:14
+e2e4 e7e5 f1c4 > g8f6:66 b8c6:26 f8c5:9
+e2e4 e7e5 f1c4 g8f6 d2d3 > c7c6:82 f8c5:10 d7d6:8
+e2e4 e7e5 f2f4 > e5f4:80 d7d5:20
+e2e4 e7e5 g1f3 > b8c6:58 g8f6:26 d7d6:15
+e2e4 e7e5 g1f3 b8c6 > f1b5:59 b1c3:22 f1c4:19
+e2e4 e7e5 g1f3 b8c6 b1c3 > g8f6:100
+e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 > f1b5:66 h2h3:18 d2d4:16
+e2e4 e7e5 g1f3 b8c6 d2d4 > e5d4:100
+e2e4 e7e5 g1f3 b8c6 f1b5 > g8f6:73 a7a6:22 f8e7:5
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 > b5a4:100
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 > g8f6:58 f8e7:22 b7b5:19
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 > e1g1:84 b1c3:10 d2d3:6
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 > f8e7:59 f6e4:27 d7d6:14
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 > d2d4:100
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 > b7b5:67 f8e7:33
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 > a4b3:100
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 > d7d5:100
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 d7d5 > d4e5:92 f3e5:8
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 d7d5 d4e5 > c8e6:100
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 d7d5 d4e5 c8e6 > b1d2:72 c2c3:17 c1e3:11
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 d7d5 d4e5 c8e6 b1d2 > e4c5:67 f8e7:27 f8c5:6
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 d7d5 d4e5 c8e6 b1d2 e4c5 > c2c3:100
+e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 d7d5 d4e5 c8e6 b1d2 e4c5 c2c3 > f8e7:81 d5d4:11 c5b3:8
+e2e4 e7e5 g1f3 b8c6 f1b5 d7d6 > d2d4:79 b1c3:21
+e2e4 e7e5 g1f3 b8c6 f1b5 f7f5 > b1c3:54 d2d3:46
+e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 > e1g1:62 d2d3:32 b1c3:6
+e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6e4 > d2d4:65 f1e1:35
+e2e4 e7e5 g1f3 b8c6 f1c4 > g8f6:51 f8c5:45 d7d6:4
+e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 > c2c3:62 d2d3:21 e1g1:18
+e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 > d2d3:48 f3g5:45 d2d4:7
+e2e4 e7e5 g1f3 d7d5 > e4d5:82 f3e5:18
+e2e4 e7e5 g1f3 d7d5 e4d5 e5e4 > d1e2:100
+e2e4 e7e5 g1f3 d7d6 > d2d4:82 f1c4:11 b1c3:7
+e2e4 e7e5 g1f3 d7d6 d2d4 b8d7 > c2c4:41 f1c4:36 f1d3:24
+e2e4 e7e5 g1f3 d7d6 d2d4 e5d4 > f3d4:83 d1d4:17
+e2e4 e7e5 g1f3 d7d6 d2d4 e5d4 f3d4 g8f6 > b1c3:93 f1d3:7
+e2e4 e7e5 g1f3 d7d6 d2d4 g8f6 > d4e5:63 b1c3:37
+e2e4 e7e5 g1f3 g8f6 > f3e5:80 d2d4:13 b1c3:7
+e2e4 e7e5 g1f3 g8f6 f3e5 > d7d6:100
+e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 > e5f3:100
+e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 > f6e4:100
+e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 > d2d4:92 b1c3:8
+e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 d6d5 > f1d3:100
+e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 d6d5 f1d3 b8c6 > e1g1:85 b1d2:8 b1c3:7
+e2e4 e7e6 > d2d4:70 b1c3:22 g1f3:9
+e2e4 e7e6 b1c3 > d7d5:39 g8f6:32 c7c5:28
+e2e4 e7e6 b1c3 c7c5 > g1f3:43 g1e2:43 a2a3:15
+e2e4 e7e6 b1c3 d7d5 > d2d4:72 g1f3:28
+e2e4 e7e6 b1c3 f8e7 > d2d4:74 g1f3:26
+e2e4 e7e6 b1c3 g8f6 > d2d4:69 e4e5:31
+e2e4 e7e6 d2d4 > d7d5:93 a7a6:7
+e2e4 e7e6 d2d4 a7a6 > g1f3:40 f1d3:35 b1c3:25
+e2e4 e7e6 d2d4 c7c5 > d4d5:62 g1e2:23 g1f3:15
+e2e4 e7e6 d2d4 d7d5 > b1c3:68 e4e5:19 e4d5:13
+e2e4 e7e6 d2d4 d7d5 b1c3 > g8f6:70 f8b4:17 d5e4:13
+e2e4 e7e6 d2d4 d7d5 b1c3 a7a6 > f1d3:79 c1e3:21
+e2e4 e7e6 d2d4 d7d5 b1c3 d5e4 > c3e4:100
+e2e4 e7e6 d2d4 d7d5 b1c3 d5e4 c3e4 > b8d7:74 f8e7:26
+e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 > e4e5:100
+e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 > c7c5:68 g8e7:32
+e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 > a2a3:90 d1g4:10
+e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 a2a3 b4c3 > b2c3:100
+e2e4 e7e6 d2d4 d7d5 b1c3 f8e7 > e4e5:35 c1f4:33 f1d3:33
+e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 > e4e5:58 c1g5:42
+e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 > d5e4:50 f8e7:30 h7h6:20
+e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 f8e7 > e4e5:100
+e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4e5 > f6d7:100
+e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4e5 f6d7 > f2f4:73 c1e3:17 c3e2:10
+e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4e5 f6d7 f2f4 > c7c5:76 a7a6:16 f8e7:8
+e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4e5 f6d7 f2f4 c7c5 > g1f3:79 c3e2:13 c1e3:8
+e2e4 e7e6 d2d4 d7d5 b1d2 > c7c5:81 a7a6:19
+e2e4 e7e6 d2d4 d7d5 b1d2 c7c5 g1f3 > c5d4:51 b8c6:34 a7a6:14
+e2e4 e7e6 d2d4 d7d5 e4d5 > e6d5:100
+e2e4 e7e6 d2d4 d7d5 e4d5 e6d5 > g1f3:68 f1d3:17 h2h3:15
+e2e4 e7e6 d2d4 d7d5 e4d5 e6d5 g1f3 > g8f6:58 b8c6:22 c7c6:19
+e2e4 e7e6 d2d4 d7d5 e4e5 > c7c5:64 c8d7:21 g8e7:14
+e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 > c2c3:100
+e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 > b8c6:69 c8d7:21 d8b6:10
+e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 > g1f3:85 f1e2:9 a2a3:6
+e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 g1f3 > d8b6:56 c8d7:30 g8e7:13
+e2e4 e7e6 d2d4 f8e7 > f1d3:42 d1g4:30 g1f3:28
+e2e4 e7e6 g1f3 > d7d5:100
+e2e4 e7e6 g1f3 d7d5 > e4d5:38 e4e5:38 d2d3:24
+e2e4 e7e6 g1f3 d7d5 d2d3 > d5e4:41 c7c5:31 f8e7:28
+e2e4 e7e6 g1f3 d7d5 e4d5 > e6d5:100
+e2e4 e7e6 g1f3 d7d5 e4e5 > c7c5:54 c8d7:32 g8e7:14
+e2e4 e7e6 g2g3 > d7d5:64 c7c5:23 f8e7:13
+e2e4 g7g6 > d2d4:83 g1f3:10 c2c3:6
+e2e4 g7g6 d2d4 d7d5 > e4d5:72 e4e5:28
+e2e4 g7g6 d2d4 f8g7 > b1c3:70 g1f3:16 h2h3:15
+e2e4 g7g6 d2d4 f8g7 b1c3 c7c6 > f1e2:41 f2f4:29 c1e3:29
+e2e4 g7g6 d2d4 f8g7 b1c3 d7d5 > e4d5:42 e4e5:30 c3d5:28
+e2e4 g7g6 d2d4 f8g7 b1c3 d7d6 > c1e3:84 f2f4:8 g1f3:8
+e2e4 g7g6 d2d4 f8g7 b1c3 d7d6 c1e3 a7a6 > d1d2:50 g1f3:40 f1e2:10
+e2e4 g8f6 > e4e5:100
+e2e4 g8f6 e4e5 f6d5 > d2d4:70 c2c4:23 g1f3:6
+e2e4 g8f6 e4e5 f6d5 c2c4 d5b6 > d2d4:47 b1c3:34 g1f3:19
+e2e4 g8f6 e4e5 f6d5 d2d4 c7c6 > f2f4:39 c2c4:39 f1e2:22
+e2e4 g8f6 e4e5 f6d5 d2d4 d5b6 > a2a4:36 g1f3:33 b1c3:31
+e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 > c2c4:59 g1f3:41
+e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 > f2f4:61 e5d6:39
+e2e4 g8f6 e4e5 f6g8 > d2d4:77 b1c3:23
+f2f4 > d7d5:55 g8f6:18 e7e6:16 c7c5:11
+f2f4 c7c5 d2d3 > e7e6:36 b8c6:34 d7d5:30
+f2f4 c7c5 e2e3 > g8f6:43 d7d5:31 b8c6:27
+f2f4 c7c5 e2e4 > e7e6:49 b8c6:31 g7g6:21
+f2f4 c7c5 g1f3 > g8f6:52 d7d5:37 b8c6:11
+f2f4 d7d5 b2b3 > b8c6:48 c8g4:37 e7e5:15
+f2f4 d7d5 d2d3 > b8c6:39 g8f6:39 g7g6:22
+f2f4 d7d5 e2e3 > c8f5:38 g8f6:31 g7g6:31
+f2f4 d7d5 g1f3 > g7g6:68 g8f6:16 c7c5:16
+f2f4 d7d5 g1f3 g7g6 c2c3 > f8g7:34 b8d7:34 g8f6:32
+f2f4 d7d5 g1f3 g7g6 d2d3 > f8g7:44 g8f6:32 b8c6:24
+f2f4 d7d5 g1f3 g7g6 d2d4 > f8g7:59 g8f6:30 c7c5:11
+f2f4 d7d5 g1f3 g7g6 e2e3 > f8g7:69 g8f6:20 c7c5:11
+f2f4 d7d5 g1f3 g7g6 e2e3 f8g7 f1e2 > g8f6:66 c7c5:29 e7e6:6
+f2f4 e7e6 b1c3 > d7d5:47 c7c5:32 f8e7:21
+f2f4 e7e6 d2d3 > d7d5:40 f8e7:37 g8h6:23
+f2f4 e7e6 e2e4 > d7d5:52 c7c5:38 g8h6:10
+f2f4 e7e6 g1f3 > d7d5:44 g8f6:34 c7c5:23
+f2f4 g8f6 d2d3 > d7d5:83 c7c5:17
+f2f4 g8f6 e2e3 > c7c5:36 d7d5:33 g7g6:31
+f2f4 g8f6 g1f3 > d7d5:40 c7c5:31 g7g6:29
+f2f4 g8f6 g2g3 > g7g6:35 d7d5:33 c7c5:33
+g1f3 > g8f6:38 d7d5:38 e7e6:12 c7c6:12
+g1f3 c7c5 > e2e4:60 c2c4:25 e2e3:15
+g1f3 c7c5 c2c4 b8c6 > d2d4:43 b1c3:33 g2g3:25
+g1f3 c7c5 e2e3 g8f6 > d2d4:37 c2c4:37 f1e2:26
+g1f3 c7c6 > c2c4:39 d2d4:34 e2e3:28
+g1f3 c7c6 c2c4 > d7d5:43 g8f6:40 e7e6:17
+g1f3 c7c6 c2c4 a7a6 > d2d4:50 g2g3:33 e2e4:17
+g1f3 c7c6 c2c4 d7d5 > d2d4:39 e2e3:32 c4d5:28
+g1f3 c7c6 c2c4 e7e6 > e2e4:42 e2e3:32 b2b3:26
+g1f3 c7c6 e2e3 > d7d5:39 g8f6:39 a7a6:23
+g1f3 c7c6 e2e3 a7a6 > d2d4:36 b1c3:33 c2c4:31
+g1f3 c7c6 e2e3 d7d5 > c2c4:59 d2d4:26 f1e2:15
+g1f3 c7c6 e2e3 g7g6 > d2d4:36 f1e2:33 c2c4:31
+g1f3 c7c6 e2e3 g8f6 > c2c4:41 d2d4:39 h2h3:20
+g1f3 d7d5 > d2d4:46 g2g3:41 e2e3:13
+g1f3 d7d5 c2c4 > d5d4:64 e7e6:36
+g1f3 d7d5 c2c4 d5d4 b2b4 > c7c5:58 f7f6:42
+g1f3 d7d5 c2c4 d5d4 d2d3 > c7c5:45 b8c6:34 a7a5:21
+g1f3 d7d5 c2c4 d5d4 e2e3 > b8c6:58 c7c5:42
+g1f3 d7d5 c2c4 d5d4 g2g3 > b8c6:57 c7c5:28 h7h5:15
+g1f3 d7d5 c2c4 e7e6 g2g3 > g8f6:52 d5c4:32 d5d4:16
+g1f3 d7d5 e2e3 b7b6 > b2b3:34 c2c4:34 d2d4:32
+g1f3 d7d5 e2e3 c7c5 > d2d4:43 b2b3:33 f1e2:25
+g1f3 d7d5 e2e3 e7e6 > d2d4:39 b2b3:34 c2c4:26
+g1f3 d7d5 e2e3 g8f6 > d2d4:35 c2c4:33 f1e2:33
+g1f3 d7d5 g2g3 > g8f6:66 g7g6:17 c7c6:17
+g1f3 d7d5 g2g3 g8f6 c2c3 > c7c5:50 h7h6:36 c8f5:14
+g1f3 d7d5 g2g3 g8f6 c2c4 > d5c4:45 c7c5:28 d5d4:27
+g1f3 d7d5 g2g3 g8f6 f1g2 > c7c6:60 c7c5:23 g7g6:17
+g1f3 d7d5 g2g3 g8f6 f1g2 c7c6 e1g1 > c8g4:66 g7g6:17 c8f5:17
+g1f3 e7e6 > c2c4:42 d2d4:37 g2g3:20
+g1f3 e7e6 c2c4 c7c5 > g2g3:49 b1c3:40 e2e3:11
+g1f3 e7e6 c2c4 d7d5 > d2d4:40 g2g3:36 e2e3:25
+g1f3 e7e6 c2c4 f8e7 > e2e4:51 g2g3:28 d2d4:20
+g1f3 e7e6 d2d4 > d7d5:47 g8f6:39 c7c5:14
+g1f3 e7e6 d2d4 c7c5 > e2e4:73 b1c3:27
+g1f3 e7e6 d2d4 f7f5 > g2g3:35 c2c4:35 c1f4:29
+g1f3 e7e6 g2g3 > d7d5:49 g8f6:25 f8e7:25
+g1f3 e7e6 g2g3 c7c5 > c2c4:56 e2e4:22 d2d4:22
+g1f3 e7e6 g2g3 d7d5 > f1g2:45 d2d4:35 c2c4:20
+g1f3 e7e6 g2g3 f8e7 > f1g2:44 c2c4:28 d2d4:28
+g1f3 e7e6 g2g3 g8f6 > f1g2:47 c2c4:38 d2d4:15
+g1f3 g8f6 > g2g3:38 c2c4:32 d2d4:30
+g1f3 g8f6 c2c4 > c7c6:39 e7e6:30 c7c5:30
+g1f3 g8f6 c2c4 c7c5 > b1c3:84 e2e3:8 g2g3:8
+g1f3 g8f6 c2c4 c7c5 b1c3 b8c6 > g2g3:57 d2d4:33 e2e3:10
+g1f3 g8f6 c2c4 c7c5 b1c3 b8c6 g2g3 g7g6 > f1g2:62 d2d4:38
+g1f3 g8f6 c2c4 c7c5 b1c3 d7d5 > c4d5:100
+g1f3 g8f6 c2c4 c7c5 b1c3 d7d5 c4d5 f6d5 > d2d4:45 e2e4:32 e2e3:23
+g1f3 g8f6 c2c4 c7c5 b1c3 e7e6 > g2g3:52 e2e4:35 d2d4:13
+g1f3 g8f6 c2c4 c7c6 > b1c3:44 d2d4:29 e2e3:27
+g1f3 g8f6 c2c4 c7c6 b1c3 > d7d5:100
+g1f3 g8f6 c2c4 c7c6 b1c3 d7d5 > e2e3:41 d2d4:36 c4d5:24
+g1f3 g8f6 c2c4 c7c6 d2d4 > d7d5:67 e7e6:17 b7b5:17
+g1f3 g8f6 c2c4 c7c6 e2e3 > d7d5:52 a7a6:25 e7e6:23
+g1f3 g8f6 c2c4 e7e6 > d2d4:49 g2g3:31 b1c3:21
+g1f3 g8f6 c2c4 g7g6 > b1c3:48 d2d4:42 g2g3:10
+g1f3 g8f6 e2e3 > e7e6:36 d7d5:33 c7c5:31
+g1f3 g8f6 g2g3 > g7g6:53 c7c5:25 c7c6:22
+g1f3 g8f6 g2g3 c7c5 > c2c4:42 f1g2:39 d2d3:19
+g1f3 g8f6 g2g3 c7c5 c2c3 > d7d5:42 b8c6:39 e7e6:19
+g1f3 g8f6 g2g3 c7c5 c2c4 > d7d5:43 b8c6:33 g7g6:24
+g1f3 g8f6 g2g3 c7c5 d2d3 > d7d5:49 b8c6:25 g7g6:25
+g1f3 g8f6 g2g3 c7c5 f1g2 > b8c6:63 d7d5:25 g7g6:12
+g1f3 g8f6 g2g3 c7c5 f1g2 b8c6 > e1g1:46 c2c4:46 d2d3:9
+g1f3 g8f6 g2g3 c7c6 > c2c4:35 f1g2:33 d2d4:33
+g1f3 g8f6 g2g3 c7c6 c2c4 > d7d5:47 g7g6:42 b7b5:11
+g1f3 g8f6 g2g3 c7c6 d2d3 > g7g6:38 d7d6:33 d7d5:29
+g1f3 g8f6 g2g3 c7c6 d2d4 > g7g6:43 d7d5:43 a7a5:15
+g1f3 g8f6 g2g3 c7c6 f1g2 > g7g6:53 d7d5:35 h7h6:12
+g1f3 g8f6 g2g3 g7g6 > f1g2:60 d2d4:20 c2c4:20
+g1f3 g8f6 g2g3 g7g6 c2c3 > f8g7:36 d7d5:32 c7c6:32
+g1f3 g8f6 g2g3 g7g6 c2c4 > f8g7:45 c7c6:37 c7c5:18
+g1f3 g8f6 g2g3 g7g6 c2c4 c7c6 > b2b3:51 f1g2:26 b1c3:23
+g1f3 g8f6 g2g3 g7g6 c2c4 f8g7 > b1c3:49 f1g2:25 d2d4:25
+g1f3 g8f6 g2g3 g7g6 d2d4 > d7d5:40 c7c6:33 f8g7:27
+g1f3 g8f6 g2g3 g7g6 d2d4 c7c6 > f1g2:38 a2a4:33 c2c4:29
+g1f3 g8f6 g2g3 g7g6 d2d4 f8g7 > f1g2:44 c2c4:41 a2a4:14
+g1f3 g8f6 g2g3 g7g6 f1g2 > f8g7:49 d7d5:26 c7c6:25
+g1f3 g8f6 g2g3 g7g6 f1g2 b8c6 > d2d4:35 e1g1:35 c2c4:30
+g1f3 g8f6 g2g3 g7g6 f1g2 c7c6 > d2d4:39 e1g1:32 c2c4:30
+g1f3 g8f6 g2g3 g7g6 f1g2 f8g7 > e1g1:60 c2c4:20 d2d4:20
+g1f3 g8f6 g2g3 g7g6 f1g2 f8g7 e1g1 > e8g8:59 c7c5:21 d7d5:20
+g1f3 g8f6 g2g3 g7g6 f1g2 f8g7 e1g1 e8g8 > c2c4:39 d2d4:37 d2d3:24
+g2g3 > d7d5:41 e7e5:20 g8f6:20 g7g6:18
+g2g3 c7c6 > g1f3:36 f1g2:33 d2d4:31
+g2g3 c7c6 d2d4 d7d5 > g1f3:44 c2c4:39 f1g2:17
+g2g3 c7c6 d2d4 g7g6 > e2e4:57 b1c3:24 a2a4:20
+g2g3 c7c6 d2d4 g8f6 > g1f3:46 c2c4:43 f1g2:11
+g2g3 c7c6 d2d4 h7h6 > c2c4:43 f1g2:40 g1f3:17
+g2g3 c7c6 f1g2 d7d5 > g1f3:68 f2f4:17 d2d4:16
+g2g3 c7c6 f1g2 e7e5 > g1f3:54 d2d4:31 e2e4:15
+g2g3 c7c6 f1g2 g7g6 > e2e4:48 c2c4:28 g1f3:24
+g2g3 c7c6 f1g2 g8f6 > g1f3:39 e2e4:32 c2c4:28
+g2g3 c7c6 g1f3 g7g6 > e2e4:53 f1g2:24 d2d4:22
+g2g3 c7c6 g1f3 h7h6 > f1g2:48 d2d4:28 c2c4:24
+g2g3 d7d5 > g1f3:83 d2d4:17
+g2g3 d7d5 c2c4 > d5d4:50 d5c4:39 e7e5:11
+g2g3 d7d5 d2d4 > g8f6:43 c8f5:36 c7c5:21
+g2g3 d7d5 d2d4 c7c5 > f1g2:33 g1f3:33 c2c4:33
+g2g3 d7d5 d2d4 c8f5 > c2c4:39 g1f3:34 f1g2:26
+g2g3 d7d5 d2d4 g8f6 > g1f3:51 f1g2:26 c2c4:23
+g2g3 d7d5 f1g2 > e7e5:100
+g2g3 d7d5 f1g2 e7e5 c2c3 > f7f5:42 g8f6:37 c7c6:20
+g2g3 d7d5 f1g2 e7e5 c2c4 > d5d4:43 d5c4:35 c7c6:22
+g2g3 d7d5 f1g2 e7e5 d2d3 > g8f6:53 f8d6:26 c7c5:21
+g2g3 d7d5 f1g2 e7e5 d2d3 g8f6 a2a3 > h7h6:46 b8c6:27 a7a5:27
+g2g3 d7d5 f1g2 e7e5 d2d3 g8f6 b1c3 > d5d4:36 b8c6:34 h7h6:30
+g2g3 d7d5 f1g2 e7e5 d2d3 g8f6 c2c4 > c7c6:51 d5d4:34 d5c4:14
+g2g3 d7d5 f1g2 e7e5 d2d3 g8f6 g1f3 > f8d6:51 f8b4:30 b8c6:20
+g2g3 d7d5 f1g2 e7e5 d2d4 > e5d4:100
+g2g3 d7d5 f1g2 e7e5 d2d4 e5d4 g1f3 > g8f6:46 c7c5:35 f8b4:19
+g2g3 d7d5 g1f3 c7c6 > f1g2:36 d2d3:34 c2c4:30
+g2g3 d7d5 g1f3 c7c6 c2c4 d5c4 > f1g2:100
+g2g3 d7d5 g1f3 c7c6 d2d3 b8d7 > f1g2:56 d3d4:25 c2c4:18
+g2g3 d7d5 g1f3 c7c6 d2d3 c8g4 > f3e5:48 f1g2:28 b1d2:24
+g2g3 d7d5 g1f3 c7c6 d2d3 g8f6 > f1g2:57 a2a4:26 b2b3:17
+g2g3 d7d5 g1f3 c7c6 f1g2 g7g6 > d2d3:40 e1g1:33 a2a4:27
+g2g3 d7d5 g1f3 c8g4 > f1g2:43 c2c4:29 d2d4:29
+g2g3 d7d5 g1f3 c8g4 c2c4 g4f3 > e2f3:100
+g2g3 d7d5 g1f3 c8g4 f1g2 b8d7 > c2c4:67 e1g1:17 h2h3:17
+g2g3 d7d5 g1f3 c8g4 f1g2 c7c6 > d2d4:37 e1g1:32 c2c4:30
+g2g3 d7d5 g1f3 c8g4 f1g2 e7e6 > e1g1:45 h2h3:28 d2d4:27
+g2g3 d7d5 g1f3 g7g6 > d2d4:43 f1g2:33 c2c3:25
+g2g3 d7d5 g1f3 g7g6 d2d4 c7c6 > f1g2:34 a2a4:34 c2c4:32
+g2g3 d7d5 g1f3 g7g6 d2d4 f8g7 > f1g2:37 a2a4:37 c2c3:25
+g2g3 d7d5 g1f3 g7g6 d2d4 g8f6 > f1g2:40 c2c4:35 c2c3:25
+g2g3 d7d5 g1f3 g7g6 f1g2 f8g7 > d2d4:62 e1g1:24 d2d3:14
+g2g3 d7d5 g1f3 g8f6 > f1g2:81 d2d4:12 c2c4:7
+g2g3 d7d5 g1f3 g8f6 d2d4 c7c5 > c2c4:49 f1g2:37 d4c5:14
+g2g3 d7d5 g1f3 g8f6 d2d4 c7c6 > c2c4:61 f1g2:27 c2c3:12
+g2g3 d7d5 g1f3 g8f6 d2d4 c8f5 > c2c4:33 f1g2:33 f3h4:33
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c5 > e1g1:48 c2c4:27 d2d4:25
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 > e1g1:60 c2c4:28 d2d3:12
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 c2c4 c8g4 > f3e5:77 e1g1:23
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 c2c4 d5c4 > e1g1:56 d1c2:24 a2a4:21
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 c2c4 g7g6 > b2b3:44 c4d5:29 e1g1:27
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 e1g1 b8d7 > d2d4:100
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 e1g1 c8f5 > c2c4:41 d2d3:41 f3h4:18
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 e1g1 c8g4 > d2d3:54 h2h3:27 d2d4:19
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 e1g1 c8g4 d2d3 b8d7 > c2c4:40 h2h3:38 b1d2:22
+g2g3 d7d5 g1f3 g8f6 f1g2 c7c6 e1g1 g7g6 > d2d3:51 a2a4:28 d2d4:21
+g2g3 d7d5 g1f3 g8f6 f1g2 c8g4 > c2c4:36 f3e5:34 e1g1:30
+g2g3 d7d5 g1f3 g8f6 f1g2 g7g6 > d2d4:40 e1g1:35 c2c4:25
+g2g3 e7e5 > c2c4:100
+g2g3 e7e5 c2c4 > d7d5:44 g8f6:38 c7c6:18
+g2g3 e7e5 c2c4 c7c6 > d2d4:42 g1f3:37 b1c3:20
+g2g3 e7e5 c2c4 c7c6 d2d4 e5e4 > a2a3:38 d4d5:33 f2f3:29
+g2g3 e7e5 c2c4 c7c6 g1f3 e5e4 > f3d4:100
+g2g3 e7e5 c2c4 d7d5 > c4d5:100
+g2g3 e7e5 c2c4 d7d5 c4d5 > g8f6:66 d8d5:34
+g2g3 e7e5 c2c4 d7d5 c4d5 c7c6 > d5c6:100
+g2g3 e7e5 c2c4 d7d5 c4d5 d8d5 > g1f3:100
+g2g3 e7e5 c2c4 d7d5 c4d5 d8d5 g1f3 > b8c6:58 g8f6:23 d5e6:20
+g2g3 e7e5 c2c4 d7d5 c4d5 d8d5 g1f3 b8c6 > f1g2:43 d2d3:29 b1c3:29
+g2g3 e7e5 c2c4 d7d5 c4d5 g8f6 > d1a4:45 f1g2:28 b1c3:27
+g2g3 e7e5 c2c4 d7d5 c4d5 g8f6 d1a4 c7c6 > d5c6:57 f1g2:24 g1f3:18
+g2g3 e7e5 c2c4 g8e7 > g1f3:55 f1g2:30 b1c3:15
+g2g3 e7e5 c2c4 g8e7 g1f3 b8c6 > d2d4:51 b1c3:34 f1g2:15
+g2g3 e7e5 c2c4 g8e7 g1f3 e5e4 > f3h4:77 f3g1:23
+g2g3 e7e5 c2c4 g8f6 > f1g2:67 b1c3:20 d2d3:13
+g2g3 e7e5 c2c4 g8f6 f1g2 > d7d5:45 h7h6:28 c7c6:27
+g2g3 e7e5 c2c4 g8f6 f1g2 b8c6 > b1c3:80 g1f3:20
+g2g3 e7e5 c2c4 g8f6 f1g2 c7c6 > g1f3:44 b1c3:29 d2d4:27
+g2g3 e7e5 c2c4 g8f6 f1g2 d7d5 > c4d5:100
+g2g3 e7e5 c2c4 g8f6 f1g2 d7d5 c4d5 f6d5 > b1c3:43 g1f3:38 d1b3:19
+g2g3 e7e5 c2c4 g8f6 f1g2 h7h6 > g1f3:59 b1c3:25 d2d3:16
+g2g3 e7e5 d2d3 > d7d5:58 g8f6:24 b8c6:17
+g2g3 e7e5 f1g2 > d7d5:100
+g2g3 e7e5 g1f3 > e5e4:100
+g2g3 e7e5 g1f3 e5e4 f3d4 > c7c5:83 g8f6:17
+g2g3 e7e5 g1f3 e5e4 f3g1 > g8f6:74 d7d5:26
+g2g3 e7e5 g1f3 e5e4 f3h4 > d7d5:53 g8f6:29 b8a6:18
+g2g3 e7e5 g1f3 e5e4 f3h4 d7d5 d2d3 > e4d3:40 f8b4:31 f7f5:29
+g2g3 g7g6 > d2d4:36 g1f3:34 c2c4:30
+g2g3 g7g6 c2c4 > c7c5:42 f8g7:32 c7c6:26
+g2g3 g7g6 c2c4 c7c5 > g1f3:43 b1c3:29 f1g2:29
+g2g3 g7g6 c2c4 c7c6 > g1f3:41 d2d4:33 f1g2:26
+g2g3 g7g6 c2c4 f8g7 > b1c3:38 f1g2:33 d2d4:29
+g2g3 g7g6 d2d4 > g8f6:39 d7d5:34 f8g7:28
+g2g3 g7g6 d2d4 d7d5 > g1f3:46 f1g2:33 c2c4:21
+g2g3 g7g6 d2d4 f8g7 > c2c4:37 f1g2:32 g1f3:30
+g2g3 g7g6 d2d4 g8f6 > f1g2:35 g1f3:33 c2c4:33
+g2g3 g7g6 f1g2 > d7d5:41 c7c5:33 f8g7:26
+g2g3 g7g6 g1f3 > c7c5:41 f8g7:31 g8f6:28
+g2g3 g7g6 g1f3 c7c5 > c2c4:44 f1g2:29 c2c3:27
+g2g3 g7g6 g1f3 f8g7 > c2c4:42 d2d4:37 f1g2:20
+g2g3 g8f6 > c2c4:38 g1f3:33 f1g2:29
+g2g3 g8f6 c2c4 > e7e5:48 c7c6:32 g7g6:20
+g2g3 g8f6 c2c4 c7c5 > f1g2:43 b1c3:31 g1f3:27
+g2g3 g8f6 c2c4 c7c6 > g1f3:37 d2d4:37 f1g2:25
+g2g3 g8f6 c2c4 g7g6 > f1g2:45 b1c3:35 g1f3:20
+g2g3 g8f6 d2d4 > d7d5:39 c7c6:34 g7g6:28
+g2g3 g8f6 f1g2 > e7e5:44 c7c6:29 d7d5:27
+g2g3 g8f6 f1g2 c7c5 > c2c4:45 e2e4:30 g1f3:25
+g2g3 g8f6 f1g2 d7d5 > g1f3:50 d2d4:31 c2c4:18
+g2g3 g8f6 f1g2 e7e5 > c2c4:73 e2e4:27
+g2g4 > d7d5:100
+g2g4 d7d5 c2c4 > b8c6:36 c8g4:32 d5d4:32
+g2g4 d7d5 e2e3 > h7h5:52 b8c6:25 e7e5:23
+g2g4 d7d5 f1g2 > c8g4:100
+g2g4 d7d5 f1g2 c8g4 c2c4 > c7c6:100
+g2g4 d7d5 f1g2 c8g4 c2c4 c7c6 c4d5 > c6d5:100
+g2g4 d7d5 f1g2 c8g4 c2c4 c7c6 d1b3 > e7e6:77 g8f6:23
+g2g4 d7d5 f1g2 c8g4 c2c4 c7c6 h2h3 > g4h5:71 g4e6:15 g4c8:13
+g2g4 d7d5 g4g5 > e7e5:82 h7h6:18

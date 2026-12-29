@@ -5,6 +5,7 @@ import tkinter as tk
 from tkinter import ttk
 
 import ajedrez as A
+import libro
 
 LADO = 72
 CLARO, OSCURO, MARCA, ULTIMA = "#f0d9b5", "#b58863", "#6a994e", "#e9c46a"
@@ -31,9 +32,12 @@ class Ventana:
             ("Deshacer", self.deshacer))]
         for i, b in enumerate(self.botones):
             b.grid(row=2, column=i + 1, padx=4)
+        self.con_libro = tk.BooleanVar(value=False)
+        ttk.Checkbutton(raiz, text="Libro de aperturas", variable=self.con_libro).grid(row=2, column=4, padx=6)
         # E es la partida que se ve; X es la copia con la que piensa el bot en otro hilo
         self.red = A.cargar_red()
         self.E, self.X = A.crear(self.red, 4), A.crear(self.red, 20)
+        self.libro = libro.cargar()
         self.humano, self.elegida, self.jugadas, self.fin = 0, None, [], False
         self.cola = queue.Queue()
         self.pintar()
@@ -57,7 +61,8 @@ class Ventana:
                 self.hacer(m)
                 if not self.fin:
                     s = s if self.humano else -s       # siempre visto desde las blancas
-                    self.texto.set(f"Te toca. El bot jugó {A.texto(m)} · evaluación {s / 100:+.2f} · profundidad {d}")
+                    self.texto.set(f"Te toca. El bot jugó {A.texto(m)} · "
+                                   + (f"evaluación {s / 100:+.2f} · profundidad {d}" if d else "jugada de libro"))
         self.raiz.after(50, self.revisar)
 
     def ocupar(self, si):
@@ -91,6 +96,11 @@ class Ventana:
         for m in self.jugadas:
             A.mover(self.X, m)
         seg = NIVELES[self.nivel.get()]
+        # En Fácil no hay libro: ahí tiene que fallar
+        m = seg and self.con_libro.get() and libro.consultar(self.libro, self.X)
+        if m:
+            self.raiz.after(400, lambda: self.cola.put((m, 0, 0)))
+            return
         piensa = (lambda: A.pensar_tiempo(self.X, seg)) if seg else (lambda: A.pensar_facil(self.X))
         threading.Thread(target=lambda: self.cola.put([int(v) for v in piensa()]), daemon=True).start()
 

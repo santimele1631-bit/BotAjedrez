@@ -65,6 +65,7 @@ Si dice que falta `tkinter`, en Ubuntu o Debian se instala con `sudo apt install
 2. Elige el **nivel** en la lista de abajo a la izquierda. Al abrirse está en Normal; si estás empezando, pon Fácil. Puedes cambiarlo en mitad de la partida.
 3. Pulsa **Jugar con blancas** o **Jugar con negras** para empezar. Con negras, el bot mueve primero y el tablero se gira.
 4. Para mover, haz clic en tu pieza y luego en la casilla de destino. Los puntos verdes marcan adónde puede ir.
+5. Si quieres más variedad, marca **Libro de aperturas**: el bot empieza con jugadas ya estudiadas y no siempre las mismas. Al abrirse está apagado, y en Fácil no se usa. En el móvil también está.
 
 ### Qué nivel elegir
 
