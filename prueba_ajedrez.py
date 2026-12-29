@@ -80,7 +80,22 @@ def tacticas():
         print(f"{nombre}: {ok}/{len(TACTICAS)} tácticas; prof {d} en {t:.1f}s, {E.m[A.NODOS] / t / 1e3:.0f} mil nodos/s")
 
 
+def facil(partidas=10):
+    """El nivel fácil hace jugadas legales, no pierde su turno ni deja huella y siempre ve el mate en una."""
+    E = A.crear(A.cargar_red(), 16)
+    A.poner_fen(E, TACTICAS[0][0])
+    assert all(A.texto(A.pensar_facil(E)[0]) == TACTICAS[0][1] for _ in range(50))
+    for _ in range(partidas):
+        A.poner_fen(E, A.INICIAL)
+        while not A.final(E):
+            antes = E.m[A.BD:A.BD + 128].copy(), A.evaluar(E)
+            m = A.pensar_facil(E)[0]
+            assert m in A.legales(E) and (E.m[A.BD:A.BD + 128] == antes[0]).all() and abs(A.evaluar(E) - antes[1]) <= 1
+            A.mover(E, m)
+    print("nivel fácil: bien")
+
+
 if __name__ == "__main__":
     # sin argumentos lo prueba todo; con nombres, solo esas partes
-    for f in sys.argv[1:] or ("reglas", "al_azar", "tacticas"):
+    for f in sys.argv[1:] or ("reglas", "al_azar", "facil", "tacticas"):
         globals()[f]()

@@ -17,7 +17,7 @@ pip install -r requirements.txt
 python jugar.py
 ```
 
-Puedes elegir color, deshacer jugadas y poner cuatro niveles, de 0,2 a 10 segundos por jugada.
+Puedes elegir color, deshacer jugadas y poner cinco niveles: uno fácil para principiantes y cuatro fuertes, de 0,2 a 10 segundos por jugada.
 
 **En el móvil:** descarga [`movil/ajedrez-movil.html`](movil/ajedrez-movil.html) y ábrelo en el navegador. Todo va dentro de ese archivo y el bot piensa en el propio teléfono. Lleva la red v3; para ponerle la v4, usa `python movil/crear.py red_v4.npz movil/ajedrez-movil.html`.
 

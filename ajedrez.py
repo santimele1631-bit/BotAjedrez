@@ -5,6 +5,7 @@ Piezas: blancas 1-6 (P N B R Q K), negras 9-14 (el bit 8 es el color).
 Jugada (int): origen | destino<<7 | promoción<<14 | tipo<<17  (tipo: 1 al paso, 2 enroque, 3 peón doble)
 """
 import os
+import random
 import threading
 from collections import namedtuple
 
@@ -789,6 +790,20 @@ def final(E):
     if sin_material(E):
         return 0.5, "material insuficiente"
     return None
+
+
+def pensar_facil(E, ruido=600):
+    """Nivel fácil: solo mira la respuesta a cada jugada y falla al valorarlas (ruido, en centipeones)."""
+    mejor = None
+    for m in legales(E):
+        mover(E, m)
+        f = final(E)
+        s = (MATE if f[1] == "jaque mate" else 0) if f else -pensar(E, 1 << 60, 1)[1]
+        deshacer(E)
+        nota = s if s == MATE else random.gauss(s, ruido)
+        if mejor is None or nota > mejor[0]:
+            mejor = nota, m, s
+    return mejor[1], mejor[2], 2
 
 
 def pensar_tiempo(E, segundos, prof_max=64):

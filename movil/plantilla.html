@@ -49,7 +49,7 @@ footer{color:var(--suave);font-size:14px}
 <div><p id="estado" role="status">Preparando el bot…</p><div id="barra" aria-hidden="true"><i></i></div><p id="dato"></p></div>
 <div id="corona" role="group" aria-label="Elige pieza para coronar"></div>
 <div id="mandos">
-<label for="nivel">Nivel <select id="nivel"><option value="0.2">Rápido (0,2 s)</option><option value="1" selected>Normal (1 s)</option><option value="3">Fuerte (3 s)</option><option value="10">Muy fuerte (10 s)</option></select></label>
+<label for="nivel">Nivel <select id="nivel"><option value="0">Fácil</option><option value="0.2">Rápido (0,2 s)</option><option value="1" selected>Normal (1 s)</option><option value="3">Fuerte (3 s)</option><option value="10">Muy fuerte (10 s)</option></select></label>
 <button id="blancas" class="fuerte">Jugar con blancas</button><button id="negras" class="fuerte">Jugar con negras</button>
 <button id="atras">Deshacer</button><button id="copiar">Copiar partida</button>
 </div>
@@ -373,9 +373,19 @@ function motor(bytes, bits) {
     }
     mover(m); if (enJaque()) r += legales().length ? "+" : "#"; deshacer(); return r;
   }
+  /* nivel fácil: igual que pensar_facil() en ajedrez.py */
+  function pensarFacil(ruido = 600) {
+    const t0 = performance.now(); let mejor = null, total = 0;
+    for (const m of legales()) {
+      mover(m); const f = final(), s = f ? f[1] === "jaque mate" ? MATE : 0 : -pensar(0, 0, 1).s; total += nodos; deshacer();
+      const nota = s === MATE ? s : s + ruido * Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+      if (!mejor || nota > mejor.nota) mejor = { nota, m, s };
+    }
+    return { m: mejor.m, s: mejor.s, d: 2, nodos: total, ms: performance.now() - t0 };
+  }
   function limpiar() { KL.fill(0); KH.fill(0); TJ.fill(0); TS.fill(0); TP.fill(0); TF.fill(0); HIS.fill(0); }
   inicio();
-  return { BD, REY, mover, deshacer, perft, evaluar, pensar, fen, inicio, legales, final, san, enJaque, limpiar, nombre, turno: () => turno };
+  return { BD, REY, mover, deshacer, perft, evaluar, pensar, pensarFacil, fen, inicio, legales, final, san, enJaque, limpiar, nombre, turno: () => turno };
 }
 </script>
 <script>
@@ -398,7 +408,7 @@ function motor(bytes, bits) {
 
   function crearObrero() {
     obrero?.terminate();
-    const cod = `${motor};let M;onmessage=e=>{const d=e.data;if(d.b){M=motor(d.b,20);M.pensar(.15);M.limpiar();return}if(d.nueva)M.limpiar();M.inicio();d.jugadas.forEach(M.mover);postMessage({id:d.id,...M.pensar(d.seg)})}`;
+    const cod = `${motor};let M;onmessage=e=>{const d=e.data;if(d.b){M=motor(d.b,20);M.pensar(.15);M.limpiar();return}if(d.nueva)M.limpiar();M.inicio();d.jugadas.forEach(M.mover);postMessage({id:d.id,...(d.seg?M.pensar(d.seg):M.pensarFacil())})}`;
     obrero = new Worker(URL.createObjectURL(new Blob([cod], { type: "text/javascript" })));
     obrero.onmessage = e => { if (e.data.id !== pensando) return; pensando = 0; info = e.data; if (jugadas.length % 2) info.s = -info.s; hacer(info.m); };
     obrero.onerror = () => { pensando = 0; $("estado").textContent = "El bot se ha parado. Pulsa Deshacer o empieza otra partida."; };

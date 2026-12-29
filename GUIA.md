@@ -62,22 +62,25 @@ Si dice que falta `tkinter`, en Ubuntu o Debian se instala con `sudo apt install
 <img src="captura.png" alt="La ventana del juego: el tablero, el mensaje de turno, el nivel y los botones" width="420">
 
 1. Espera a que debajo del tablero ponga «Te toca».
-2. Elige el **nivel** en la lista de abajo a la izquierda. Puedes cambiarlo en mitad de la partida.
+2. Elige el **nivel** en la lista de abajo a la izquierda. Al abrirse está en Normal; si estás empezando, pon Fácil. Puedes cambiarlo en mitad de la partida.
 3. Pulsa **Jugar con blancas** o **Jugar con negras** para empezar. Con negras, el bot mueve primero y el tablero se gira.
 4. Para mover, haz clic en tu pieza y luego en la casilla de destino. Los puntos verdes marcan adónde puede ir.
 
 ### Qué nivel elegir
 
-El nivel es el tiempo que el bot piensa cada jugada. Cuanto más piensa, más jugadas hacia delante calcula. Estas son, más o menos, las que calculó en la primera jugada de una partida:
+**Si eres principiante, elige Fácil.** Contesta al momento, solo mira tu respuesta inmediata y se equivoca a propósito, así que a veces se deja piezas. Eso sí, si puede dar mate en una jugada, lo da.
+
+En los demás niveles juega lo mejor que sabe, y lo que cambia es el tiempo que piensa. Cuanto más piensa, más jugadas hacia delante calcula. Estas son, más o menos, las que calculó en la primera jugada de una partida:
 
 | Nivel | Piensa | Calcula |
 |---|---|---|
+| **Fácil** | nada | 2 jugadas, y con errores |
 | **Rápido** | 0,2 segundos | 10 jugadas |
 | **Normal** | 1 segundo | 13 jugadas |
 | **Fuerte** | 3 segundos | 15 jugadas |
 | **Muy fuerte** | 10 segundos | 19 jugadas |
 
-**Si eres principiante, elige Rápido**, pero cuenta con perder: no hay un nivel fácil, y hasta en Rápido el bot es muy fuerte. Para aprender, usa **Deshacer**: retira tu última jugada y la respuesta del bot, y puedes probar otra cosa las veces que quieras. Los otros niveles son para cuando Rápido se te quede corto o para enfrentarlo a otros programas.
+El salto de Fácil a Rápido es muy grande: hasta en Rápido el bot es muy fuerte. Para aprender, usa **Deshacer**: retira tu última jugada y la respuesta del bot, y puedes probar otra cosa las veces que quieras.
 
 ### Jugadas especiales
 

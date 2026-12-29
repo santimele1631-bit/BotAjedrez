@@ -9,7 +9,7 @@ import ajedrez as A
 LADO = 72
 CLARO, OSCURO, MARCA, ULTIMA = "#f0d9b5", "#b58863", "#6a994e", "#e9c46a"
 DIBUJO = dict(zip(range(1, 7), "♟♞♝♜♛♚"))
-NIVELES = {"Rápido (0,2 s)": 0.2, "Normal (1 s)": 1, "Fuerte (3 s)": 3, "Muy fuerte (10 s)": 10}
+NIVELES = {"Fácil": 0, "Rápido (0,2 s)": 0.2, "Normal (1 s)": 1, "Fuerte (3 s)": 3, "Muy fuerte (10 s)": 10}
 
 
 class Ventana:
@@ -23,7 +23,7 @@ class Ventana:
         self.texto = tk.StringVar(value="Preparando el motor…")
         ttk.Label(raiz, textvariable=self.texto, padding=8, font=("Segoe UI", 11)).grid(row=1, column=0, columnspan=5)
         self.nivel = ttk.Combobox(raiz, values=list(NIVELES), state="readonly", width=18)
-        self.nivel.current(1)
+        self.nivel.current(2)
         self.nivel.grid(row=2, column=0, padx=6, pady=8)
         self.botones = [ttk.Button(raiz, text=t, command=f) for t, f in (
             ("Jugar con blancas", lambda: self.nueva(0)),
@@ -91,8 +91,8 @@ class Ventana:
         for m in self.jugadas:
             A.mover(self.X, m)
         seg = NIVELES[self.nivel.get()]
-        threading.Thread(target=lambda: self.cola.put([int(v) for v in A.pensar_tiempo(self.X, seg)]),
-                         daemon=True).start()
+        piensa = (lambda: A.pensar_tiempo(self.X, seg)) if seg else (lambda: A.pensar_facil(self.X))
+        threading.Thread(target=lambda: self.cola.put([int(v) for v in piensa()]), daemon=True).start()
 
     def hacer(self, m):
         A.mover(self.E, m)
