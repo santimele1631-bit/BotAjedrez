@@ -28,9 +28,11 @@ Cada red nueva solo sustituye a la anterior si le gana un duelo de unas 1.000 pa
 | v1 | 32 | 2446 ± 64 |
 | v2 | 32 | 2512 ± 75 |
 | v3 | 64 | 2542 ± 72 |
-| **v4** (la actual, `red.npz`) | 64 | sin medir; ganó a la v3 por 62,4 % en 1.004 partidas (+88, entre +69 y +108) |
+| **v4** (la actual, `red.npz`) | 64 | **2707 ± 72** |
 
-El Elo se midió contra Stockfish con la fuerza limitada. El de la v3 sale de 108 partidas a 0,3 segundos por jugada. Es una estimación y no equivale al Elo de una persona ni al de chess.com. Las ventajas medidas entre redes propias también suelen ser menores contra otros rivales.
+El Elo se midió contra Stockfish con la fuerza limitada, a 0,3 segundos por jugada: 108 partidas la v3 y 102 la v4. Es una estimación y no equivale al Elo de una persona ni al de chess.com.
+
+En el duelo directo, la v4 ganó a la v3 por 62,4 % en 1.004 partidas, unos +88 de Elo (entre +69 y +108). Es menos que la diferencia de la tabla, pero cabe dentro de sus márgenes, y el duelo es la medida más precisa de las dos.
 
 Partidas contra los bots de chess.com, con hasta 10 segundos por jugada:
 
