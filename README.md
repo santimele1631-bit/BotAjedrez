@@ -76,4 +76,4 @@ Las posiciones de ataque necesitan [Stockfish](https://stockfishchess.org/downlo
 | `red*.npz` | Las redes, de la v1 a la v4 |
 | `datos/`, `datos_ataque/` | Con lo que se entrenó |
 
-Hecho con ayuda de [Claude Code](https://claude.com/claude-code).
+Licencia [MIT](LICENSE): puedes usarlo y cambiarlo si conservas el aviso de autor. Hecho con ayuda de [Claude Code](https://claude.com/claude-code).
