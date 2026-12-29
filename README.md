@@ -6,7 +6,9 @@ Un bot de ajedrez en Python con una pequeña red neuronal que aprendió jugando 
 
 ## Jugar
 
-**En Windows**, con [Python](https://www.python.org/downloads/) instalado (probado con la versión 3.12), descarga el proyecto y abre `jugar.bat`. La primera vez instala lo necesario y prepara el motor, así que tarda unos minutos.
+**[Guía paso a paso](GUIA.md)**: cómo instalarlo, cómo jugar y qué hacer si algo falla. En resumen:
+
+**En Windows**, con [Python](https://www.python.org/downloads/) 3.12 o posterior instalado, descarga el proyecto y abre `jugar.bat`. La primera vez instala lo necesario y prepara el motor, así que tarda unos cinco minutos.
 
 **A mano:**
 
@@ -70,6 +72,7 @@ Las posiciones de ataque necesitan [Stockfish](https://stockfishchess.org/downlo
 | Archivo | Qué es |
 |---|---|
 | `ajedrez.py` | Reglas, valoración y búsqueda |
+| `GUIA.md` | Cómo instalarlo y jugar |
 | `jugar.py`, `jugar.bat` | La ventana para jugar |
 | `entrenar.py` | Partidas contra sí mismo, entrenamiento y duelos |
 | `ataques.py` | Posiciones de ataque con nota de Stockfish |
