@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Ajedrez contra mi bot</title>
+<meta name="claude:search" content="Juego de ajedrez contra un bot con red neuronal (versión 3) que piensa en el propio dispositivo. Se toca una pieza y su destino, se elige color y nivel, y se puede deshacer y copiar la partida. Tablero azul petróleo con acentos coral. También: chess, motor de ajedrez, jugar contra la máquina.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f4c5c,#08242c);--hondo:light-dark(#0a3844,#05181e);--tinta:#f7f3ec;--suave:light-dark(#b9d6dc,#9dbcc3);--claro:#f4ece0;--oscuro:light-dark(#4f9bae,#3b7f91);--coral:#ff6f4e;--negra:#13262d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tinta);font:500 16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{display:grid;gap:14px 32px;max-width:1040px;margin:auto;padding:14px 16px 28px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.05;font-weight:800;margin:0}
+p{margin:0}
+#tablero{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 10px 0 var(--hondo);touch-action:manipulation;user-select:none}
+#tablero button{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;cursor:pointer;aspect-ratio:1;-webkit-tap-highlight-color:transparent}
+#tablero button:focus-visible{outline:3px solid var(--coral);outline-offset:-3px;z-index:1}
+#tablero .c{background:var(--claro)}#tablero .o{background:var(--oscuro)}
+#tablero .u{background:color-mix(in srgb,var(--coral) 45%,var(--claro))}#tablero .o.u{background:color-mix(in srgb,var(--coral) 60%,var(--oscuro))}
+#tablero .e{box-shadow:inset 0 0 0 4px var(--coral)}
+.d::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--coral)}
+.d.p::after{inset:4%;background:none;border:4px solid var(--coral)}
+#tablero .j{background:radial-gradient(#ff3b20,#ff6f4e 45%,transparent 72%),var(--claro)}
+#tablero svg{width:92%;height:92%;display:block;pointer-events:none}
+#tablero small{position:absolute;font-size:clamp(9px,2.3vw,13px);font-weight:600;color:var(--negra);opacity:.7;line-height:1}
+.f{left:4%;top:4%}.l{right:5%;bottom:4%}
+#estado{font-size:19px;font-weight:600;min-height:28px}
+#barra{height:12px;border-radius:6px;background:var(--negra);overflow:hidden;margin:8px 0 4px}
+#barra i{display:block;height:100%;width:50%;background:var(--claro);transition:width .3s}
+#dato{color:var(--suave);font-size:14px;min-height:20px}
+#mandos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mandos button,select,#corona button{font:600 16px Archivo,system-ui,sans-serif;min-height:46px;border:0;border-radius:8px;background:var(--hondo);color:var(--tinta);padding:8px 12px;cursor:pointer;width:100%}
+#mandos .fuerte{background:var(--coral);color:#2a0d05}
+label{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
+:is(#mandos button,select,#corona button):focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+#jugadas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-variant-numeric:tabular-nums;max-height:190px;overflow-y:auto}
+#jugadas b{color:var(--suave);font-weight:500}
+aside{display:grid;gap:16px;align-content:start}
+#corona{display:none;grid-template-columns:repeat(4,1fr);gap:8px}#corona.si{display:grid}
+#corona svg{width:44px;height:44px}#corona button{background:var(--claro)}
+footer{color:var(--suave);font-size:14px}
+@media(min-width:760px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-top:28px}h1{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#barra i{transition:none}}
+</style></head><body>
+<main>
+<h1>Ajedrez contra mi bot</h1>
+<div><div id="tablero" role="group" aria-label="Tablero de ajedrez"></div></div>
+<aside>
+<div><p id="estado" role="status">Preparando el bot…</p><div id="barra" aria-hidden="true"><i></i></div><p id="dato"></p></div>
+<div id="corona" role="group" aria-label="Elige pieza para coronar"></div>
+<div id="mandos">
+<label for="nivel">Nivel <select id="nivel"><option value="0.2">Rápido (0,2 s)</option><option value="1" selected>Normal (1 s)</option><option value="3">Fuerte (3 s)</option><option value="10">Muy fuerte (10 s)</option></select></label>
+<button id="blancas" class="fuerte">Jugar con blancas</button><button id="negras" class="fuerte">Jugar con negras</button>
+<button id="atras">Deshacer</button><button id="copiar">Copiar partida</button>
+</div>
+<ol id="jugadas" aria-label="Jugadas"></ol>
+<footer>Red v3: 64 neuronas por bando, entrenada con partidas del bot contra sí mismo. Piensa en este dispositivo.</footer>
+</aside>
+</main>
+<script id="datos" type="text/plain">@@DATOS@@</script>
+<script>
+/* Motor: traducción directa de ajedrez.py. Tablero 0x88; jugada = origen | destino<<7 | promoción<<14 | tipo<<17 */
+function motor(bytes, bits) {
+  const H = 64, INF = 32000, MATE = 31000, MAXPLY = 100, HIST = 2048;
+  const NW = 771 * H + 1, F = new Float32Array(NW), W1 = 0, B1 = 768 * H, W2 = 769 * H, B2 = 771 * H;
+  F.set(new Float32Array(bytes, 0, NW));
+  let q = NW * 4;
+  const entero = n => { const a = new Int32Array(bytes, q, n); q += 4 * n; return a; };
+  const corto = n => { const a = new Int16Array(bytes, q, n); q += 2 * n; return a; };
+  const ZL = entero(2048), ZH = entero(2048), EL = entero(16), EH = entero(16), PL_ = entero(129), PH = entero(129), T2 = entero(2);
+  const MGT = corto(2048), EGT = corto(2048);
+  const PF = [0, 0, 1, 1, 2, 4, 0, 0, 0, 0, 1, 1, 2, 4, 0, 0], VAL = [0, 100, 320, 330, 500, 950, 20000, 0];
+  const CAB = [33, 31, 18, 14, -33, -31, -18, -14], DIR = [16, -16, 1, -1, 17, 15, -17, -15];
+  const MASC = new Uint8Array(128).fill(15);
+  [[0, 13], [4, 12], [7, 14], [112, 7], [116, 3], [119, 11]].forEach(([a, b]) => MASC[a] = b);
+  const FEAT = new Int32Array(2 * 2048);
+  for (let v = 0; v < 2; v++) for (let c = 0; c < 2; c++) for (let t = 0; t < 6; t++) for (let s = 0; s < 64; s++)
+    FEAT[v * 2048 + (t + 1 + 8 * c) * 128 + (s >> 3) * 16 + (s & 7)] = (((c ^ v) * 6 + t) * 64 + (s ^ 56 * v)) * H;
+  const LMR = new Uint8Array(MAXPLY * 256);
+  for (let d = 1; d < MAXPLY; d++) for (let n = 1; n < 256; n++) LMR[d * 256 + n] = Math.trunc(.75 + Math.log(d) * Math.log(n) / 2.25);
+
+  const BD = new Int32Array(128), PL = new Int32Array(32), PX = new Int32Array(128), REY = new Int32Array(2), NUM = new Int32Array(2);
+  const U = new Int32Array(10 * HIST), ACC = new Float32Array(2 * H * HIST), KIL = new Int32Array(2 * MAXPLY), HIS = new Int32Array(32768);
+  const MV = new Int32Array(256 * MAXPLY), SC = new Int32Array(256 * MAXPLY);
+  const NT = 1 << bits, TM = NT - 1, KL = new Int32Array(NT), KH = new Int32Array(NT), TJ = new Int32Array(NT), TS = new Int16Array(NT), TP = new Uint8Array(NT), TF = new Uint8Array(NT);
+  let turno, enr, paso, reloj, sp, hl, hh, mg, eg, fase, nodos = 0, limite = 0, hora = 0, alto = false;
+
+  function poner0(p, s) { const c = p >> 3, n = NUM[c]; PL[16 * c + n] = s; PX[s] = n; NUM[c] = n + 1; BD[s] = p; if ((p & 7) === 6) REY[c] = s; }
+  function quitar0(s) { const c = BD[s] >> 3, n = NUM[c] - 1; NUM[c] = n; const u = PL[16 * c + n], i = PX[s]; PL[16 * c + i] = u; PX[u] = i; BD[s] = 0; }
+  function sumar(p, s, g) {
+    const k = p * 128 + s;
+    hl ^= ZL[k]; hh ^= ZH[k]; mg += g * MGT[k]; eg += g * EGT[k]; fase += g * PF[p];
+    let w = FEAT[k], x = 2 * sp * H;
+    const w2 = FEAT[2048 + k];
+    if (g > 0) { for (let i = 0; i < H; i++) ACC[x + i] += F[w + i]; w = w2; x += H; for (let i = 0; i < H; i++) ACC[x + i] += F[w + i]; }
+    else { for (let i = 0; i < H; i++) ACC[x + i] -= F[w + i]; w = w2; x += H; for (let i = 0; i < H; i++) ACC[x + i] -= F[w + i]; }
+  }
+  function poner(p, s) { poner0(p, s); sumar(p, s, 1); }
+  function quitar(s) { sumar(BD[s], s, -1); quitar0(s); }
+  function guardar(m, cap) {
+    const u = 10 * sp;
+    U[u] = m; U[u + 1] = cap; U[u + 2] = enr; U[u + 3] = paso; U[u + 4] = reloj; U[u + 5] = hl; U[u + 6] = hh; U[u + 7] = mg; U[u + 8] = eg; U[u + 9] = fase;
+    ACC.copyWithin(2 * (sp + 1) * H, 2 * sp * H, 2 * (sp + 1) * H); sp++;
+  }
+  function restaurar() {
+    const u = 10 * --sp;
+    enr = U[u + 2]; paso = U[u + 3]; reloj = U[u + 4]; hl = U[u + 5]; hh = U[u + 6]; mg = U[u + 7]; eg = U[u + 8]; fase = U[u + 9]; turno ^= 1;
+  }
+  function llaves() { const e = paso < 0 ? 128 : paso; hl ^= PL_[e] ^ EL[enr]; hh ^= PH[e] ^ EH[enr]; }
+  function mover(m) {
+    const a = m & 127, b = m >> 7 & 127, pr = m >> 14 & 7, tipo = m >> 17, yo = turno, p = BD[a];
+    const cs = tipo !== 1 ? b : yo === 0 ? b - 16 : b + 16, cap = tipo !== 2 ? BD[cs] : 0;
+    guardar(m, cap); llaves(); hl ^= T2[0]; hh ^= T2[1];
+    if (cap) quitar(cs);
+    quitar(a); poner(pr ? pr | p & 8 : p, b);
+    if (tipo === 2) { const ta = b > a ? b + 1 : b - 2, tb = b > a ? b - 1 : b + 1, t = BD[ta]; quitar(ta); poner(t, tb); }
+    enr &= MASC[a] & MASC[b]; paso = -1;
+    if (tipo === 3) { const r = 1 | (yo ^ 1) << 3; for (let d = -1; d < 2; d += 2) if (!(b + d & 0x88) && BD[b + d] === r) paso = a + b >> 1; }
+    reloj = cap || (p & 7) === 1 ? 0 : reloj + 1; turno = yo ^ 1; llaves();
+  }
+  function deshacer() {
+    restaurar();
+    const yo = turno, m = U[10 * sp], cap = U[10 * sp + 1], a = m & 127, b = m >> 7 & 127, pr = m >> 14 & 7, tipo = m >> 17, p = BD[b];
+    quitar0(b); poner0(pr ? 1 | p & 8 : p, a);
+    if (cap) poner0(cap, tipo !== 1 ? b : yo === 0 ? b - 16 : b + 16);
+    if (tipo === 2) { const ta = b > a ? b + 1 : b - 2, tb = b > a ? b - 1 : b + 1, t = BD[tb]; quitar0(tb); poner0(t, ta); }
+  }
+  function pasar() { guardar(0, 0); const e = paso < 0 ? 128 : paso; hl ^= PL_[e] ^ T2[0]; hh ^= PH[e] ^ T2[1]; paso = -1; reloj++; turno ^= 1; }
+  function atacada(s, c) {
+    const k = c << 3, dp = c === 0 ? -16 : 16;
+    let x = s + dp - 1; if (!(x & 0x88) && BD[x] === (1 | k)) return true;
+    x = s + dp + 1; if (!(x & 0x88) && BD[x] === (1 | k)) return true;
+    for (let i = 0; i < 8; i++) { x = s + CAB[i]; if (!(x & 0x88) && BD[x] === (2 | k)) return true; }
+    for (let i = 0; i < 8; i++) {
+      const d = DIR[i]; x = s + d;
+      if (!(x & 0x88) && BD[x] === (6 | k)) return true;
+      while (!(x & 0x88)) { const p = BD[x]; if (p) { if (p === (5 | k) || p === ((i < 4 ? 4 : 3) | k)) return true; break; } x += d; }
+    }
+    return false;
+  }
+  const enJaque = () => atacada(REY[turno], turno ^ 1);
+  function generar(fila, solo) {
+    const z = 256 * fila, yo = turno, nn = NUM[yo]; let n = z;
+    for (let k = 0; k < nn; k++) {
+      const a = PL[16 * yo + k], t = BD[a] & 7;
+      if (t === 1) {
+        const d = yo === 0 ? 16 : -16, ult = yo === 0 ? 7 : 0;
+        for (let lado = -1; lado < 2; lado += 2) {
+          const b = a + d + lado; if (b & 0x88) continue;
+          const x = BD[b];
+          if (x && x >> 3 !== yo) { if (b >> 4 === ult) { for (const pr of [5, 2, 4, 3]) MV[n++] = a | b << 7 | pr << 14; } else MV[n++] = a | b << 7; }
+          else if (b === paso) MV[n++] = a | b << 7 | 1 << 17;
+        }
+        const b = a + d;
+        if (!BD[b]) {
+          if (b >> 4 === ult) { for (const pr of [5, 2, 4, 3]) if (pr === 5 || !solo) MV[n++] = a | b << 7 | pr << 14; }
+          else if (!solo) { MV[n++] = a | b << 7; if (a >> 4 === (yo === 0 ? 1 : 6) && !BD[b + d]) MV[n++] = a | b + d << 7 | 3 << 17; }
+        }
+        continue;
+      }
+      const salta = t === 2 || t === 6, i0 = t === 3 ? 4 : 0, i1 = t === 4 ? 4 : 8;
+      for (let i = i0; i < i1; i++) {
+        const d = t === 2 ? CAB[i] : DIR[i]; let b = a + d;
+        while (!(b & 0x88)) {
+          const x = BD[b];
+          if (x) { if (x >> 3 !== yo) MV[n++] = a | b << 7; break; }
+          if (!solo) MV[n++] = a | b << 7;
+          if (salta) break;
+          b += d;
+        }
+      }
+      if (t === 6 && !solo) {
+        const der = enr >> 2 * yo;
+        if (der & 3 && !atacada(a, yo ^ 1)) {
+          if (der & 1 && !BD[a + 1] && !BD[a + 2] && !atacada(a + 1, yo ^ 1)) MV[n++] = a | a + 2 << 7 | 2 << 17;
+          if (der & 2 && !BD[a - 1] && !BD[a - 2] && !BD[a - 3] && !atacada(a - 1, yo ^ 1)) MV[n++] = a | a - 2 << 7 | 2 << 17;
+        }
+      }
+    }
+    return n - z;
+  }
+  function generarLegales(fila) {
+    const n = generar(fila, false), yo = turno, z = 256 * fila; let k = 0;
+    for (let i = 0; i < n; i++) { const m = MV[z + i]; mover(m); if (!atacada(REY[yo], yo ^ 1)) MV[z + k++] = m; deshacer(); }
+    return k;
+  }
+  function perft(d) {
+    const n = generarLegales(d); if (d === 1) return n;
+    let t = 0; for (let i = 0; i < n; i++) { mover(MV[256 * d + i]); t += perft(d - 1); deshacer(); } return t;
+  }
+  function repeticiones() {
+    let n = 0; const tope = Math.max(-1, sp - reloj - 1);
+    for (let i = sp - 4; i > tope; i -= 2) if (U[10 * i + 5] === hl && U[10 * i + 6] === hh) n++;
+    return n;
+  }
+  function sinMaterial() {
+    if (NUM[0] + NUM[1] > 3) return false;
+    for (let c = 0; c < 2; c++) for (let k = 0; k < NUM[c]; k++) { const t = BD[PL[16 * c + k]] & 7; if (t === 1 || t === 4 || t === 5) return false; }
+    return true;
+  }
+  function evaluar() {
+    const f = Math.min(fase, 24), t = Math.floor((mg * f + eg * (24 - f)) / 24);
+    let s = (turno === 0 ? t : -t) + 10, o = F[B2];
+    for (let v = 0; v < 2; v++) {
+      const a = (2 * sp + (turno ^ v)) * H, w = W2 + v * H;
+      for (let i = 0; i < H; i++) { let x = ACC[a + i]; if (x > 0) { if (x > 1) x = 1; o += x * x * F[w + i]; } }
+    }
+    s += Math.trunc(o * 200);
+    s = Math.floor(s * (200 - reloj) / 200);
+    return s > 20000 ? 20000 : s < -20000 ? -20000 : s;
+  }
+  function refrescar() {
+    for (let v = 0; v < 2; v++) {
+      const x = (2 * sp + v) * H;
+      for (let i = 0; i < H; i++) ACC[x + i] = F[B1 + i];
+      for (let c = 0; c < 2; c++) for (let k = 0; k < NUM[c]; k++) { const s = PL[16 * c + k], w = FEAT[v * 2048 + BD[s] * 128 + s]; for (let i = 0; i < H; i++) ACC[x + i] += F[w + i]; }
+    }
+  }
+  function puntuar(fila, n, tm, ply) {
+    const z = 256 * fila, h = turno << 14;
+    for (let i = 0; i < n; i++) {
+      const m = MV[z + i], b = m >> 7 & 127, pr = m >> 14 & 7, x = BD[b] & 7;
+      SC[z + i] = m === tm ? 2147483647
+        : x || pr === 5 || m >> 17 === 1 ? 1073741824 + VAL[x || 1] * 64 + VAL[pr] * 64 - Math.floor(VAL[BD[m & 127] & 7] / 10)
+        : m === KIL[2 * ply] ? 1 << 29 : m === KIL[2 * ply + 1] ? 1 << 28 : HIS[h + ((m & 127) << 7) + b];
+    }
+  }
+  function siguiente(fila, i, n) {
+    const z = 256 * fila; let j = i;
+    for (let k = i + 1; k < n; k++) if (SC[z + k] > SC[z + j]) j = k;
+    const m = MV[z + j]; MV[z + j] = MV[z + i]; MV[z + i] = m;
+    const s = SC[z + j]; SC[z + j] = SC[z + i]; SC[z + i] = s;
+    return m;
+  }
+  function parar() { if (++nodos >= limite || hora && !(nodos & 1023) && performance.now() >= hora) alto = true; return alto; }
+  function quietud(alfa, beta, ply) {
+    if (parar()) return 0;
+    const jaque = enJaque();
+    if (ply >= MAXPLY - 2) return evaluar();
+    let mejor = -INF, base = 0;
+    if (!jaque) { base = mejor = evaluar(); if (mejor >= beta) return mejor; if (mejor > alfa) alfa = mejor; }
+    const n = generar(ply, !jaque); puntuar(ply, n, 0, ply);
+    const yo = turno, peon = 1 | (yo ^ 1) << 3, d = yo === 0 ? 16 : -16; let legales = 0;
+    for (let i = 0; i < n; i++) {
+      const m = siguiente(ply, i, n);
+      if (!jaque && !(m >> 14 & 7)) {
+        const b = m >> 7 & 127, vic = VAL[(BD[b] & 7) || 1];
+        if (base + vic + 200 <= alfa) continue;
+        if (VAL[BD[m & 127] & 7] > vic + 50) { const x = b + d - 1, y = b + d + 1; if (!(x & 0x88) && BD[x] === peon || !(y & 0x88) && BD[y] === peon) continue; }
+      }
+      mover(m);
+      if (atacada(REY[yo], yo ^ 1)) { deshacer(); continue; }
+      legales++;
+      const s = -quietud(-beta, -alfa, ply + 1);
+      deshacer(); if (alto) return 0;
+      if (s > mejor) { mejor = s; if (s > alfa) { alfa = s; if (s >= beta) break; } }
+    }
+    return jaque && !legales ? -MATE + ply : mejor;
+  }
+  function buscar(prof, alfa, beta, ply) {
+    const jaque = enJaque(); if (jaque) prof++;
+    if (prof <= 0) return quietud(alfa, beta, ply);
+    if (parar()) return 0;
+    if (ply) {
+      if (repeticiones() || sinMaterial() || reloj >= 100 && !jaque) return 0;
+      if (ply >= MAXPLY - 2) return evaluar();
+      alfa = Math.max(alfa, -MATE + ply); beta = Math.min(beta, MATE - ply - 1); if (alfa >= beta) return alfa;
+    }
+    const pv = beta - alfa > 1, kl = hl, kh = hh, idx = kl & TM; let tm = 0;
+    if (KL[idx] === kl && KH[idx] === kh) {
+      tm = TJ[idx]; let s = TS[idx]; const f = TF[idx];
+      s = s > MATE - 500 ? s - ply : s < -MATE + 500 ? s + ply : s;
+      if (ply && !pv && TP[idx] >= prof && (f === 0 || f === 1 && s >= beta || f === 2 && s <= alfa)) return s;
+    }
+    const yo = turno, ev = jaque ? 0 : evaluar();
+    if (!pv && !jaque && Math.abs(beta) < MATE - 500) {
+      if (prof <= 6 && ev - 80 * prof >= beta) return ev;
+      if (U[10 * (sp - 1)] !== 0 && prof >= 3 && ev >= beta) {
+        let piezas = 0; for (let k = 0; k < NUM[yo]; k++) { const t = BD[PL[16 * yo + k]] & 7; if (t > 1 && t < 6) piezas++; }
+        if (piezas) {
+          pasar(); const s = -buscar(prof - 3 - (prof >> 2), -beta, -beta + 1, ply + 1); restaurar();
+          if (alto) return 0; if (s >= beta) return s < MATE - 500 ? s : beta;
+        }
+      }
+    }
+    if (tm === 0 && prof >= 5) prof--;
+    const n = generar(ply, false), hy = yo << 14; puntuar(ply, n, tm, ply);
+    let mejor = -INF, mm = 0, legales = 0; const a0 = alfa;
+    for (let i = 0; i < n; i++) {
+      const m = siguiente(ply, i, n), a = m & 127, b = m >> 7 & 127, tranquila = BD[b] === 0 && (m >> 14 & 7) === 0 && m >> 17 !== 1;
+      if (tranquila && !pv && !jaque && mejor > -MATE + 500) { if (prof <= 4 && legales > 4 + 3 * prof * prof) continue; if (prof <= 5 && ev + 100 + 90 * prof <= alfa) continue; }
+      mover(m);
+      if (atacada(REY[yo], yo ^ 1)) { deshacer(); continue; }
+      legales++; let s;
+      if (legales === 1) s = -buscar(prof - 1, -beta, -alfa, ply + 1);
+      else {
+        let r = 0;
+        if (prof >= 3 && legales > 3 && tranquila && !jaque) {
+          const h = HIS[hy + (a << 7) + b];
+          r = LMR[Math.min(prof, MAXPLY - 1) * 256 + legales] - ((pv ? 1 : 0) + (h > 4000 ? 1 : 0) + (m === KIL[2 * ply] || m === KIL[2 * ply + 1] ? 1 : 0)) + (h < -4000 ? 1 : 0);
+          r = Math.max(0, Math.min(r, prof - 2));
+        }
+        s = -buscar(prof - 1 - r, -alfa - 1, -alfa, ply + 1);
+        if (s > alfa && r) s = -buscar(prof - 1, -alfa - 1, -alfa, ply + 1);
+        if (alfa < s && s < beta) s = -buscar(prof - 1, -beta, -alfa, ply + 1);
+      }
+      deshacer(); if (alto) return 0;
+      if (s > mejor) {
+        mejor = s; mm = m;
+        if (s > alfa) {
+          alfa = s; if (ply === 0) KIL[2 * (MAXPLY - 1)] = m;
+          if (s >= beta) {
+            if (tranquila) {
+              if (KIL[2 * ply] !== m) { KIL[2 * ply + 1] = KIL[2 * ply]; KIL[2 * ply] = m; }
+              const bono = Math.min(prof * prof * 16, 1600);
+              for (let j = 0; j <= i; j++) { const c = MV[256 * ply + j], e = c >> 7 & 127; if (BD[e] === 0) { const y = hy + ((c & 127) << 7) + e, x = HIS[y]; HIS[y] = x + (j === i ? bono : -bono) - (x * bono >> 14); } }
+            }
+            break;
+          }
+        }
+      }
+    }
+    if (!legales) return jaque ? -MATE + ply : 0;
+    const f = mejor >= beta ? 1 : alfa > a0 ? 0 : 2; if (f === 2) mm = tm;
+    KL[idx] = kl; KH[idx] = kh; TJ[idx] = mm; TS[idx] = mejor > MATE - 500 ? mejor + ply : mejor < -MATE + 500 ? mejor - ply : mejor; TP[idx] = Math.min(prof, 255); TF[idx] = f;
+    return mejor;
+  }
+  /* seg: límite de tiempo; o tope: límite de posiciones (para las pruebas) */
+  function pensar(seg, tope, tprof = 64) {
+    nodos = 0; limite = tope || Infinity; alto = false; const t0 = performance.now(); hora = seg ? t0 + 1000 * seg : 0;
+    KIL.fill(0); for (let i = 0; i < 32768; i++) HIS[i] >>= 2;
+    const fin = (m, s, d) => ({ m, s, d, nodos, ms: performance.now() - t0 });
+    if (!generarLegales(0)) return fin(0, 0, 0);
+    let jugada = MV[0], punt = 0, hecha = 0;
+    for (let prof = 1; prof <= tprof; prof++) {
+      let v = prof >= 5 ? 25 : 2 * INF, s;
+      for (;;) {
+        KIL[2 * (MAXPLY - 1)] = 0; const alfa = Math.max(punt - v, -INF), beta = Math.min(punt + v, INF);
+        s = buscar(prof, alfa, beta, 0); const m = KIL[2 * (MAXPLY - 1)]; if (m) jugada = m;
+        if (alto) return fin(jugada, punt, hecha);
+        if (alfa < s && s < beta) break; v *= 4;
+      }
+      punt = s; hecha = prof; if (Math.abs(s) > MATE - 500 && prof > 2 * (MATE - Math.abs(s))) break;
+    }
+    return fin(jugada, punt, hecha);
+  }
+  const casilla = t => (t[1] - 1) * 16 + t.charCodeAt(0) - 97, nombre = s => "abcdefgh"[s & 7] + ((s >> 4) + 1);
+  function fen(x) {
+    const [tab, t, e, p, r] = x.split(" ");
+    BD.fill(0); NUM.fill(0); sp = hl = hh = mg = eg = fase = 0;
+    tab.split("/").forEach((fila, i) => { let c = 0; for (const y of fila) if (y > "0" && y < "9") c += +y; else { poner(" PNBRQK".indexOf(y.toUpperCase()) + (y > "Z" ? 8 : 0), (7 - i) * 16 + c); c++; } });
+    turno = t === "b" ? 1 : 0; enr = [..."KQkq"].reduce((a, y, i) => a | (e.includes(y) ? 1 << i : 0), 0); paso = p === "-" ? -1 : casilla(p); reloj = Math.min(+r || 0, 99);
+    llaves(); if (turno) { hl ^= T2[0]; hh ^= T2[1]; }
+    refrescar();
+  }
+  const inicio = () => fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+  const legales = () => Array.from(MV.subarray(0, generarLegales(0)));
+  function final() {
+    if (!legales().length) return enJaque() ? [turno ? 1 : 0, "jaque mate"] : [.5, "ahogado"];
+    return repeticiones() >= 2 ? [.5, "triple repetición"] : reloj >= 100 ? [.5, "regla de los 50 movimientos"] : sinMaterial() ? [.5, "material insuficiente"] : null;
+  }
+  function san(m, letras) {
+    const a = m & 127, b = m >> 7 & 127, t = BD[a] & 7, pr = m >> 14 & 7, tipo = m >> 17; let r;
+    if (tipo === 2) r = b > a ? "O-O" : "O-O-O";
+    else {
+      const come = BD[b] || tipo === 1;
+      if (t === 1) r = (come ? nombre(a)[0] + "x" : "") + nombre(b) + (pr ? "=" + letras[pr] : "");
+      else {
+        const otras = legales().filter(x => (x >> 7 & 127) === b && (x & 127) !== a && (BD[x & 127] & 7) === t).map(x => x & 127);
+        const d = !otras.length ? "" : otras.every(x => (x & 7) !== (a & 7)) ? nombre(a)[0] : otras.every(x => x >> 4 !== a >> 4) ? nombre(a)[1] : nombre(a);
+        r = letras[t] + d + (come ? "x" : "") + nombre(b);
+      }
+    }
+    mover(m); if (enJaque()) r += legales().length ? "+" : "#"; deshacer(); return r;
+  }
+  function limpiar() { KL.fill(0); KH.fill(0); TJ.fill(0); TS.fill(0); TP.fill(0); TF.fill(0); HIS.fill(0); }
+  inicio();
+  return { BD, REY, mover, deshacer, perft, evaluar, pensar, fen, inicio, legales, final, san, enJaque, limpiar, nombre, turno: () => turno };
+}
+</script>
+<script>
+{
+  const $ = i => document.getElementById(i), bin = atob($("datos").textContent.trim()), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const J = motor(bytes.buffer, 4), ES = ["", "", "C", "A", "T", "D", "R"], EN = ["", "", "N", "B", "R", "Q", "K"], NOMBRE = ["", "peón", "caballo", "alfil", "torre", "dama", "rey"];
+  const PIE = '<path d="M11 39.5c0-3 2-4.5 4-5h15c2 .5 4 2 4 5z"/>';
+  const DIB = ["",
+    '<path d="M22.5 8.5a5.5 5.5 0 0 1 4 9.4l2.500 2.600h-3c.4 6 2.500 10 5 14H14c2.500-4 4.600-8 5-14h-3l2.500-2.600a5.500 5.500 0 0 1 4-9.400z"/>',
+    '<path d="M14 34.500c0-8 7-10 7.500-15.500-3 3-5 3-7.500 5.500-1.500 1.500-4 .5-4.500-1.500-.4-1.700 2.500-5 4-8 1-2.500 2.500-4.500 5-5.500l.5-4 3.500 3.500c8 1 11.500 8 11 25.500z"/><circle cx="18.500" cy="14.500" r="1.300" class="v"/>',
+    '<path d="M22.500 5a2.500 2.500 0 0 1 1.800 4.200c4 3 6.700 6.500 6.700 10.300 0 3-1.500 5-3.500 6.500l2.500 8.500H15l2.500-8.500c-2-1.500-3.500-3.500-3.500-6.500 0-3.800 2.700-7.300 6.700-10.300A2.500 2.500 0 0 1 22.500 5z"/><path d="M22.500 14v8M18.800 17.500h7.400" class="r"/>',
+    '<path d="M12.500 8h4.500v3h3V8h5v3h3V8h4.500v8l-3.500 3 1.500 15.500h-16L16 19l-3.500-3z"/><path d="M16 19h13" class="r"/>',
+    '<path d="M14.500 34.500 8 14l7 7 1.500-11.500 6 10 6-10L30 21l7-7-6.500 20.500z"/><circle cx="8" cy="12" r="2.300"/><circle cx="16.500" cy="8" r="2.300"/><circle cx="28.500" cy="8" r="2.300"/><circle cx="37" cy="12" r="2.300"/>',
+    '<path d="M21 4h3v3h3v3h-3v4c6-3.500 13-1 13 5 0 5.500-5 9-6 15.500H14C13 28 8 24.500 8 19c0-6 7-8.500 13-5v-4h-3V7h3z"/><path d="M22.500 14v14" class="r"/>'];
+  const pieza = p => { const n = p >> 3, f = n ? "#13262d" : "#fff", b = n ? "#dfe9ec" : "#13262d";
+    return `<svg viewBox="4 1 37 41" aria-hidden="true" fill="${f}" stroke="${b}" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round">${(DIB[p & 7] + PIE).replaceAll('class="v"', `fill="${b}" stroke="none"`).replaceAll('class="r"', 'fill="none"')}</svg>`; };
+  let jugadas = [], humano = 0, elegida = -1, pensando = 0, fin = null, info = null, obrero, turnoId = 0;
+  const CLAVE = "ajedrez-bot-v3";
+
+  function crearObrero() {
+    obrero?.terminate();
+    const cod = `${motor};let M;onmessage=e=>{const d=e.data;if(d.b){M=motor(d.b,20);M.pensar(.15);M.limpiar();return}if(d.nueva)M.limpiar();M.inicio();d.jugadas.forEach(M.mover);postMessage({id:d.id,...M.pensar(d.seg)})}`;
+    obrero = new Worker(URL.createObjectURL(new Blob([cod], { type: "text/javascript" })));
+    obrero.onmessage = e => { if (e.data.id !== pensando) return; pensando = 0; info = e.data; if (jugadas.length % 2) info.s = -info.s; hacer(info.m); };
+    obrero.onerror = () => { pensando = 0; $("estado").textContent = "El bot se ha parado. Pulsa Deshacer o empieza otra partida."; };
+    obrero.postMessage({ b: bytes.buffer });
+  }
+  function turnoBot() {
+    if (fin || jugadas.length % 2 === humano) return;
+    pensando = ++turnoId; obrero.postMessage({ id: pensando, jugadas, seg: +$("nivel").value, nueva: jugadas.length < 2 });
+  }
+  function hacer(m) { J.mover(m); jugadas.push(m); elegida = -1; fin = J.final(); turnoBot(); guardar(); pintar(); }
+  function nueva(h) { if (pensando) { pensando = 0; crearObrero(); } J.inicio(); jugadas = []; humano = h; elegida = -1; fin = info = null; turnoBot(); guardar(); pintar(); }
+  function atras() {
+    if (!jugadas.length) return;
+    if (pensando) { pensando = 0; crearObrero(); }
+    for (let n = jugadas.length % 2 === humano ? 2 : 1; n && jugadas.length; n--) { J.deshacer(); jugadas.pop(); }
+    elegida = -1; fin = info = null; turnoBot(); guardar(); pintar();
+  }
+  const estado = () => ({ jugadas, humano, nivel: $("nivel").value });
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado())); } catch {} window.claude?.hot?.snapshot?.(estado); }
+  function tocar(s) {
+    if (pensando || fin || jugadas.length % 2 !== humano) return;
+    const ms = J.legales().filter(m => (m & 127) === elegida && (m >> 7 & 127) === s);
+    if (ms.length > 1) return coronar(ms);
+    if (ms.length) return hacer(ms[0]);
+    const p = J.BD[s]; elegida = p && p >> 3 === humano && s !== elegida ? s : -1; pintar();
+  }
+  function coronar(ms) {
+    const c = $("corona"); c.classList.add("si"); c.replaceChildren(...ms.map(m => { const p = m >> 14 & 7, b = document.createElement("button"); b.innerHTML = pieza(p | humano << 3); b.setAttribute("aria-label", NOMBRE[p]); b.onclick = () => hacer(m); return b; }));
+    $("estado").textContent = "Elige en qué pieza se convierte el peón"; c.scrollIntoView({ block: "nearest" }); c.firstChild.focus();
+  }
+  function lista(letras) { const r = []; J.inicio(); for (const m of jugadas) { r.push(J.san(m, letras)); J.mover(m); } return r; }
+  function pintar() {
+    $("corona").classList.remove("si");
+    const u = jugadas.at(-1), dest = elegida < 0 ? [] : J.legales().filter(m => (m & 127) === elegida).map(m => m >> 7 & 127), rey = J.enJaque() ? J.REY[J.turno()] : -1; let h = "";
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      const c = humano ? 7 - x : x, r = humano ? y : 7 - y, s = r * 16 + c, p = J.BD[s];
+      const cl = [(c + r) % 2 ? "c" : "o", u !== undefined && (s === (u & 127) || s === (u >> 7 & 127)) && "u", s === elegida && "e", dest.includes(s) && "d", dest.includes(s) && p && "p", s === rey && "j"].filter(Boolean).join(" ");
+      h += `<button data-s="${s}" class="${cl}" aria-label="${J.nombre(s)}${p ? ", " + NOMBRE[p & 7] + (p >> 3 ? " negro" : " blanco") : ""}">${p ? pieza(p) : ""}${x ? "" : `<small class="f">${r + 1}</small>`}${y < 7 ? "" : `<small class="l">${"abcdefgh"[c]}</small>`}</button>`;
+    }
+    const foco = document.activeElement?.dataset?.s; $("tablero").innerHTML = h; if (foco) $("tablero").querySelector(`[data-s="${foco}"]`)?.focus();
+    const t = lista(ES);
+    $("jugadas").innerHTML = t.map((j, i) => i % 2 ? "" : `<li><b>${i / 2 + 1}.</b> ${j} ${t[i + 1] ?? ""}</li>`).join(""); $("jugadas").scrollTop = 1e6;
+    $("estado").textContent = fin ? (fin[0] === .5 ? "Tablas" : fin[0] === (humano ? 0 : 1) ? "¡Has ganado!" : "Gana el bot") + ": " + fin[1] : pensando ? "El bot está pensando…" : (jugadas.length ? "Te toca" : "Te toca: juegas con blancas") + (rey >= 0 ? ". Estás en jaque" : "");
+    if (info) {
+      const mate = Math.abs(info.s) > 30000; $("barra").firstChild.style.width = 100 / (1 + Math.exp(-info.s / 250)) + "%";
+      $("dato").textContent = `Blancas ${mate ? (info.s > 0 ? "dan" : "reciben") + " mate" : (info.s / 100).toLocaleString("es", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "always" })} · profundidad ${info.d} · ${Math.round(info.nodos / Math.max(info.ms, 1)).toLocaleString("es")} mil posiciones/s`;
+    } else { $("barra").firstChild.style.width = "50%"; $("dato").textContent = "La barra enseña quién va mejor, según el bot"; }
+  }
+  $("tablero").onclick = e => { const b = e.target.closest("button"); if (b) tocar(+b.dataset.s); };
+  $("blancas").onclick = () => nueva(0); $("negras").onclick = () => nueva(1); $("atras").onclick = atras; $("nivel").onchange = guardar;
+  $("copiar").onclick = async () => {
+    const t = lista(EN), r = !fin ? "*" : fin[0] === .5 ? "1/2-1/2" : fin[0] ? "1-0" : "0-1", x = t.map((j, i) => (i % 2 ? "" : i / 2 + 1 + ". ") + j).join(" ") + " " + r;
+    try { await navigator.clipboard.writeText(x); $("copiar").textContent = "Copiada"; } catch { $("copiar").textContent = "No se pudo copiar"; }
+    setTimeout(() => $("copiar").textContent = "Copiar partida", 1800);
+  };
+  function empezar(d) {
+    try { d = d?.jugadas ? d : JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { d = {}; }
+    crearObrero(); humano = d.humano ? 1 : 0; if (d.nivel) $("nivel").value = d.nivel; if (!$("nivel").value) $("nivel").value = "1";
+    for (const m of d.jugadas || []) { if (!J.legales().includes(m)) break; J.mover(m); jugadas.push(m); }
+    fin = J.final(); turnoBot(); pintar();
+  }
+  window.claude?.hot?.ready ? window.claude.hot.ready(empezar) : empezar(window.claude?.hot?.data);
+}
+</script></body></html>
