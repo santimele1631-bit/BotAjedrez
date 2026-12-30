@@ -36,16 +36,16 @@ El Elo se midió contra Stockfish con la fuerza limitada, a 0,3 segundos por jug
 
 En el duelo directo, la v4 ganó a la v3 por 62,4 % en 1.004 partidas, unos +88 de Elo (entre +69 y +108). Es menos que la diferencia de la tabla, pero cabe dentro de sus márgenes, y el duelo es la medida más precisa de las dos.
 
-Partidas contra los bots de chess.com, con hasta 10 segundos por jugada (la segunda contra Maximum la jugó la versión del navegador, más lenta, con 25):
+Partidas contra los bots de chess.com, con hasta 10 segundos por jugada (la segunda contra Maximum la jugó la versión del navegador, más lenta, con 25; las siete últimas contra Magnus también son del navegador, con 10):
 
 | Rival | Resultado |
 |---|---|
 | Master (2500) | [ganada](partida-master-1.pgn), [ganada](partida-master-2.pgn) |
-| Magnus Carlsen, bot (2882) | [ganada](partida-magnus.pgn), [tablas](partida-magnus-2.pgn) |
+| Magnus Carlsen, bot (2882) | [ganada](partida-magnus.pgn), [tablas](partida-magnus-2.pgn); con negras: [perdida](partida-magnus-3.pgn), [ganada](partida-magnus-4.pgn) y [otras seis](partidas-magnus-negras.pgn) (5 ganadas, 1 tablas) |
 | Maximum (3200) | [tablas](partida-maximum.pgn), [ganada](partida-maximum-2.pgn) |
 | GothamChess, bot (2500) | [perdida](partida-gothamchess.pgn) (v2), [perdida](partida-gothamchess-2.pgn) (v3), [tablas](partida-gothamchess-3.pgn) (v4), [ganada](partida-gothamchess-4.pgn) (v4), [perdida](partida-gothamchess-5.pgn) (v4, con negras) |
 
-**Puntos débiles:** a veces se cree mejor en finales que son tablas, y las tres derrotas llegaron por descuidar su rey. La v4 se entrenó para corregir lo segundo y ha mejorado, pero no del todo: en la última enrocó hacia el lado abierto y se creía mejor cuando ya estaba peor.
+**Puntos débiles:** juzga mal algunos finales: a veces se cree mejor cuando son tablas, y en la partida 4 de la serie contra Magnus estuvo perdido unas 75 jugadas creyéndose solo un poco peor. Además, las cuatro derrotas llegaron por descuidar su rey. La v4 se entrenó para corregir esto último y ha mejorado, pero no del todo: dos de esas derrotas son suyas, las dos con negras.
 
 ## Libro de aperturas
 

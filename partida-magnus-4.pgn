@@ -1,0 +1,9 @@
+[Event "chess.com, contra el ordenador"]
+[Site "chess.com"]
+[Date "2026.12.30"]
+[Round "?"]
+[White "Magnus Carlsen, bot (2882)"]
+[Black "Bot (red v4, versión web)"]
+[Result "0-1"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 c6 6. e3 Bd6 7. Bd3 h6 8. Bh4 O-O 9. Nf3 Re8 10. O-O Bg4 11. h3 Be6 12. e4 dxe4 13. Nxe4 Be7 14. Bxf6 Bxf6 15. Nxf6+ Qxf6 16. Re1 Na6 17. Bxa6 bxa6 18. Re5 Bd5 19. Rc1 Rxe5 20. Nxe5 Qg5 21. g3 Rc8 22. b3 Qe7 23. Kh2 Re8 24. Qc2 Qf6 25. Re1 Qd8 26. Re3 Re6 27. Qc5 Qf6 28. Qc2 Qe7 29. f4 Qc7 30. f5 Re8 31. Qe2 Qa5 32. f6 Qa3 33. Nc4 Rxe3 34. Nxe3 Be6 35. fxg7 Qc1 36. Ng4 Kxg7 37. h4 Kh7 38. Nf6+ Kg6 39. Nh5 Kh7 40. Nf6+ Kg6 41. Ne8 h5 42. Nc7 Bg4 43. Qe4+ Bf5 44. Qg2 Bd3 45. Ne8 Qc2 46. Nd6 Kf6 47. Nc8 Qb1 48. Qd2 Ke6 49. Qf4 Qxa2+ 50. Kh1 Qb1+ 51. Kh2 Qc2+ 52. Kg1 f6 53. Nd6 Qxb3 54. Ne8 Qd1+ 55. Kh2 Qe2+ 56. Kg1 Qg4 57. Qxf6+ Kd7 58. Qe5 Qd1+ 59. Kg2 Qf1+ 60. Kh2 Qe2+ 61. Qxe2 Bxe2 62. Nf6+ Ke6 63. Ne4 a5 64. Nc3 Bc4 65. g4 hxg4 66. h5 Kf5 67. Kg3 Kg5 68. h6 Bd3 69. Na4 Bf5 70. Nc3 Kxh6 71. Na4 Kg5 72. Nc5 Bc2 73. Ne6+ Kf6 74. Nc5 a4 75. Nd7+ Kg5 76. d5 a3 77. Nc5 a2 78. Ne6+ Kf6 79. dxc6 a1=Q 80. Kxg4 Bf5+ 81. Kf3 Qc3+ 82. Ke2 Bxe6 83. c7 Bg4+ 84. Kf2 Qf3+ 85. Kg1 Bh3 86. Kh2 Qg2# 0-1
